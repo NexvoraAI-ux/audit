@@ -12,7 +12,7 @@ window.NX_T={
 'hero.sub':['We audit and rebuild websites and set up AI assistants, automation and online booking for small businesses in Belgium and the Netherlands. Fixed prices, clear delivery.','Wij beoordelen en bouwen websites en richten AI-assistenten, automatisering en online reserveren in voor kleine bedrijven in België en Nederland. Vaste prijzen, duidelijke oplevering.','Nous auditons et reconstruisons des sites web et mettons en place des assistants IA, de l’automatisation et la réservation en ligne pour les petites entreprises en Belgique et aux Pays-Bas. Prix fixes, livraison claire.','نراجع المواقع الإلكترونية ونعيد بناءها، ونُعدّ مساعدين بالذكاء الاصطناعي والأتمتة والحجز عبر الإنترنت للشركات الصغيرة في بلجيكا وهولندا. أسعار ثابتة وتسليم واضح.'],
 'hero.cta1':['Get a website audit','Vraag een website-audit aan','Demander un audit de site','اطلب تدقيقًا لموقعك'],
 'hero.cta2':['Try the live demos','Probeer de demo’s','Essayer les démos','جرّب العروض التجريبية'],
-'hero.note':['Fixed price from €149 excl. VAT. Delivered within 48 hours.','Vaste prijs vanaf €149 excl. btw. Geleverd binnen 48 uur.','Prix fixe dès 149 € HT. Livré sous 48 heures.','سعر ثابت يبدأ من 149 يورو بدون ضريبة. التسليم خلال 48 ساعة.'],
+'hero.note':['Fixed price from €149 incl. 21% VAT. Delivered within 48 hours.','Vaste prijs vanaf €149 incl. 21% btw. Geleverd binnen 48 uur.','Prix fixe dès 149 € TVAC (21 %). Livré sous 48 heures.','سعر ثابت يبدأ من 149 يورو بدون ضريبة. التسليم خلال 48 ساعة.'],
 'con.title':['Sample audit','Voorbeeldaudit','Exemple d’audit','نموذج تدقيق'],
 'con.tag':['Example output, not a real client','Voorbeeld, geen echte klant','Exemple, pas un vrai client','مثال توضيحي وليس عميلًا حقيقيًا'],
 'con.pick':['Choose a sample business','Kies een voorbeeldbedrijf','Choisissez une entreprise type','اختر نشاطًا تجاريًا نموذجيًا'],
@@ -101,7 +101,7 @@ window.NX_T={
 'pr.s4.h':['You decide','U beslist','Vous décidez','أنت تقرر'],
 'pr.s4.p':['Fix it yourself, or ask us to do it. No obligation.','Los het zelf op of vraag ons het te doen. Geen verplichting.','Corrigez vous-même ou demandez-nous de le faire. Sans engagement.','أصلحه بنفسك أو اطلب منا ذلك. بلا التزام.'],
 'pc.title':['Clear, fixed prices','Duidelijke, vaste prijzen','Des prix clairs et fixes','أسعار واضحة وثابتة'],
-'pc.sub':['All prices exclude VAT.','Alle prijzen zijn exclusief btw.','Tous les prix s’entendent hors TVA.','جميع الأسعار غير شاملة ضريبة القيمة المضافة.'],
+'pc.sub':['All prices include 21% VAT.','Alle prijzen zijn inclusief 21% btw.','Tous les prix s’entendent TVA de 21 % comprise.','جميع الأسعار شاملة ضريبة القيمة المضافة 21%.'],
 'pc.audit.l1':['Review of your homepage and key pages','Beoordeling van uw homepage en belangrijkste pagina’s','Analyse de votre page d’accueil et des pages clés','مراجعة صفحتك الرئيسية والصفحات المهمة'],
 'pc.audit.l2':['Page speed, clarity, contact path, search basics','Laadsnelheid, duidelijkheid, contactpad, zoekbasis','Vitesse, clarté, parcours de contact, bases SEO','السرعة والوضوح ومسار التواصل وأساسيات البحث'],
 'pc.audit.l3':['Prioritised list of fixes','Lijst met prioriteiten','Liste de corrections prioritaires','قائمة إصلاحات مرتبة حسب الأولوية'],
@@ -185,6 +185,6 @@ window.NX_T={
 'sp.book.b3':['Customers can reschedule without calling','Klanten kunnen verplaatsen zonder te bellen','Les clients peuvent déplacer sans appeler','يمكن للعملاء تغيير الموعد دون اتصال'],
 'sp.book.b4':['Works on phone, tablet and desktop','Werkt op telefoon, tablet en computer','Fonctionne sur téléphone, tablette et ordinateur','يعمل على الهاتف واللوحي والحاسوب'],
 'sp.book.fit':['You take appointments by phone or message and lose time or bookings.','U neemt afspraken aan per telefoon of bericht en verliest tijd of boekingen.','Vous prenez des rendez-vous par téléphone ou message et perdez du temps ou des réservations.','تستقبل المواعيد هاتفيًا أو برسالة وتخسر وقتًا أو حجوزات.'],
-'sp.price.audit':['€149 or €490 with mockup, excl. VAT','€149 of €490 met ontwerp, excl. btw','149 € ou 490 € avec maquette, HT','149 يورو أو 490 مع التصميم، بدون ضريبة'],
+'sp.price.audit':['€149 or €490 with mockup, incl. 21% VAT','€149 of €490 met ontwerp, incl. 21% btw','149 € ou 490 € avec maquette, TVAC','149 يورو أو 490 مع التصميم، شاملة الضريبة 21%'],
 'sp.price.quote':['Quoted per project after a short call','Offerte per project na een kort gesprek','Devis par projet après un court appel','عرض سعر لكل مشروع بعد مكالمة قصيرة']
 };

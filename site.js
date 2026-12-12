@@ -3,7 +3,7 @@
 'use strict';
 var CFG={
   email:'hallakk111@gmail.com',
-  stripe:{audit:'',plus:''},      // paste Stripe Payment Link URLs here once live
+  stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00'},      // paste Stripe Payment Link URLs here once live
   guarantee:false,               // set true only after legal review of the refund terms
   legal:''                       // company legal details line for the footer, once supplied
 };
@@ -59,7 +59,7 @@ function setOrders(){
   qa('[data-order]').forEach(function(a){
     var p=a.getAttribute('data-order'),link=CFG.stripe[p];
     if(link){a.href=link;a.target='_blank';a.rel='noopener';return}
-    var name=p==='plus'?'Audit and redesign mockup (EUR 490 excl. VAT)':'Website audit (EUR 149 excl. VAT)';
+    var name=p==='plus'?'Audit and redesign mockup (EUR 490 incl. 21% VAT)':'Website audit (EUR 149 incl. 21% VAT)';
     a.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Order: '+name)+'&body='+encodeURIComponent('Hello Nexvora AI,\n\nI would like to order: '+name+'.\n\nMy website: \nMy business: \nMy name: \n\nThank you.');
     a.removeAttribute('target');
   });
