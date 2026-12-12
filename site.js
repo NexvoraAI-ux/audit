@@ -5,7 +5,7 @@ var CFG={
   email:'hallakk111@gmail.com',
   stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00'},      // paste Stripe Payment Link URLs here once live
   guarantee:false,               // set true only after legal review of the refund terms
-  legal:''                       // company legal details line for the footer, once supplied
+  legal:'Hallak bv · VAT/enterprise no. BE1038952251 · Brusselsestraat 122, 9200 Dendermonde, Belgium'                       // company legal details line for the footer, once supplied
 };
 var T=window.NX_T,L=window.NX_LANGS;
 var depth=document.documentElement.getAttribute('data-depth')||'';   // '' or '../'
