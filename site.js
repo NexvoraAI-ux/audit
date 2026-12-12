@@ -36,7 +36,7 @@ function chrome(){
    '</div></div>';
   if(f)f.innerHTML='<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div>'+
    '<a class="brand" href="'+depth+'index.html">Nexvora<small>AI</small></a><p data-i18n="ft.tag"></p></div>'+
-   '<div><h4 data-i18n="nav.services"></h4><a href="'+depth+'services/audit.html" data-i18n="svc.audit.name"></a><a href="'+depth+'services/website.html" data-i18n="svc.web.name"></a><a href="'+depth+'services/assistant.html" data-i18n="svc.bot.name"></a><a href="'+depth+'services/automation.html" data-i18n="svc.auto.name"></a><a href="'+depth+'services/booking.html" data-i18n="svc.book.name"></a></div>'+
+   '<div><h4 data-i18n="nav.services"></h4><a href="'+depth+'audit.html" data-i18n="svc.audit.name"></a><a href="'+depth+'website.html" data-i18n="svc.web.name"></a><a href="'+depth+'assistant.html" data-i18n="svc.bot.name"></a><a href="'+depth+'automation.html" data-i18n="svc.auto.name"></a><a href="'+depth+'booking.html" data-i18n="svc.book.name"></a></div>'+
    '<div><h4 data-i18n="ft.legal"></h4><a href="'+depth+'privacy.html" data-i18n="ft.privacy"></a><a href="'+depth+'terms.html" data-i18n="ft.terms"></a>'+(CFG.guarantee?'<a href="'+depth+'terms.html#refund" data-i18n="ft.refund"></a>':'')+'</div></div>'+
    '<div class="copy"><span>© '+new Date().getFullYear()+' Nexvora AI</span><span data-i18n="ft.area"></span>'+(CFG.legal?'<span>'+CFG.legal+'</span>':'')+'</div></div></footer>';
 }

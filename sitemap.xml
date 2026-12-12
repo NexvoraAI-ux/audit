@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://example.invalid/index.html</loc></url>
-<url><loc>https://example.invalid/services/audit.html</loc></url>
-<url><loc>https://example.invalid/services/website.html</loc></url>
-<url><loc>https://example.invalid/services/assistant.html</loc></url>
-<url><loc>https://example.invalid/services/automation.html</loc></url>
-<url><loc>https://example.invalid/services/booking.html</loc></url>
-<url><loc>https://example.invalid/privacy.html</loc></url>
-<url><loc>https://example.invalid/terms.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/index.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/audit.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/website.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/assistant.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/automation.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/booking.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/privacy.html</loc></url>
+<url><loc>https://nexvoraai-ux.github.io/audit/terms.html</loc></url>
 </urlset>
