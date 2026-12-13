@@ -1,0 +1,12 @@
+
+body{background:#FBF6F2;color:#3B3A36;font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.d-nav{background:#FBF6F2ee;border-bottom:1px solid #eadfd6}.d-brand{font-family:Georgia,serif;font-style:italic;font-size:1.4rem;color:#7B8F7A}
+.hero{padding:clamp(56px,10vw,120px) 0;background:radial-gradient(circle at 80% 20%,#F3D6CF,#FBF6F2 60%)}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.2rem,6vw,4rem);max-width:15ch}
+.d-btn{background:#7B8F7A;color:#fff;border-radius:99px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:2rem;color:#7B8F7A}
+.svc,.slot{cursor:pointer;border:1px solid #e4d5ca;background:#fff;color:inherit;padding:18px;border-radius:20px;text-align:start;font:inherit}
+.svc b{display:block;color:#C9857A}.svc[aria-pressed=true],.slot[aria-pressed=true]{background:#7B8F7A;color:#fff;border-color:#7B8F7A}.svc[aria-pressed=true] b{color:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.slot{padding:10px 18px;border-radius:99px}
+.ok{background:#EAF0E8;border:1px solid #7B8F7A}.art{background:radial-gradient(circle at 30% 30%,#F3D6CF,#B9C8B7);border-radius:50% 50% 12px 12px}
+.d-foot{border-top:1px solid #eadfd6}

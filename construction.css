@@ -5,7 +5,7 @@ body p,body label,body input,body select,body .chips button,.d-links a{font-fami
 .hero{background:#1B1D1F;color:#fff;padding:clamp(60px,10vw,120px) 0;border-bottom:10px solid #FFC800}
 .hero h1{font-size:clamp(2.4rem,7vw,5rem);text-transform:uppercase;max-width:14ch}.hero p{max-width:48ch;opacity:.85}
 .d-btn{background:#FFC800;color:#1B1D1F;border-radius:2px;text-transform:uppercase;font-weight:800}
-h2{text-transform:uppercase;font-size:clamp(1.4rem,6vw,2rem);border-inline-start:8px solid #FFC800;padding-inline-start:12px}
+h2{text-transform:uppercase;font-size:2rem;border-inline-start:8px solid #FFC800;padding-inline-start:12px}
 .chips button{border-radius:2px;color:#1B1D1F}.chips button[aria-pressed=true]{background:#1B1D1F;color:#FFC800}
 .proj{background:#fff;border:1px solid #d6d6d0}.proj .art{border-radius:0;background:repeating-linear-gradient(45deg,#cfcfc7 0 14px,#e0e0d8 14px 28px)}.proj div.t{padding:14px 16px}
 .proj h3{font-size:1.1rem;text-transform:uppercase;margin:0 0 4px}

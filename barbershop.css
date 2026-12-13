@@ -1,0 +1,13 @@
+
+body{background:#141414;color:#F3EBDD;font-family:"Arial Narrow","Franklin Gothic Medium",Arial,sans-serif}
+.d-nav{background:#141414ee;border-bottom:3px solid #B3261E}.d-brand{text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:#F3EBDD}
+.hero{padding:clamp(60px,12vw,140px) 0;background:repeating-linear-gradient(135deg,#141414 0 22px,#1c1c1c 22px 44px)}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);text-transform:uppercase;letter-spacing:.02em;max-width:11ch;font-weight:700}
+.hero p{max-width:44ch;opacity:.8;font-family:"Segoe UI",Arial,sans-serif}
+.d-btn{background:#B3261E;color:#fff;border-radius:2px;text-transform:uppercase;letter-spacing:.1em}
+h2{text-transform:uppercase;letter-spacing:.08em;font-size:1.8rem;border-bottom:3px solid #B3261E;display:inline-block;padding-bottom:6px}
+.svc,.slot{cursor:pointer;border:2px solid #3a3a3a;background:transparent;color:inherit;padding:16px;border-radius:2px;text-align:start;font:inherit}
+.svc b{display:block;color:#E9C46A;text-transform:uppercase;letter-spacing:.08em}.svc[aria-pressed=true],.slot[aria-pressed=true]{background:#F3EBDD;color:#141414;border-color:#F3EBDD}.svc[aria-pressed=true] b{color:#B3261E}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.slot{padding:10px 18px}
+.ok{background:#2a1513;border:1px solid #B3261E;font-family:"Segoe UI",Arial,sans-serif}.art{background:repeating-linear-gradient(90deg,#B3261E 0 30px,#F3EBDD 30px 60px,#1a3a6b 60px 90px)}
+.muted,body p{font-family:"Segoe UI",Arial,sans-serif}.d-foot{border-top:3px solid #B3261E;opacity:.85}

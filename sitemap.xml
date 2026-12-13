@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://nexvoraai-ux.github.io/audit/index.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/audit.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/website.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/assistant.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/automation.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/booking.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/privacy.html</loc></url>
-<url><loc>https://nexvoraai-ux.github.io/audit/terms.html</loc></url>
+<url><loc>https://www.nexvoraaistudio.com/</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/audit.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/website.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/assistant.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/automation.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/booking.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/privacy.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://www.nexvoraaistudio.com/terms.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

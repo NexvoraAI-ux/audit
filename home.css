@@ -58,3 +58,13 @@
 .pk.rec h3,.pk.rec .pk-price,.pk.rec .pk-d{color:#fff}.pk.rec .pk-d{color:#C4CEE2}.pk.rec .pk-price small{color:#93A2C2}
 .ba-site{padding-top:56px}.ba-site.new{padding-inline-start:54%}.ba-site.new h4{margin-top:14px}
 @media (max-width:640px){.ba-box{height:340px}.ba-site.new{padding-inline-start:46%;padding-inline-end:12px}.ba-site.new h4{font-size:1.2rem}.ba-cards{display:none}.ba-site.old .ba-mq{font-size:1.1rem}}
+
+.cta4{max-width:560px}.cta4 .btn{flex:1 1 240px;justify-content:center;text-align:center}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.incl{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}.incl h3{margin:0 0 10px;font-size:1.05rem}.incl ul{margin:0;padding:0;list-style:none}
+.incl li{padding:6px 0 6px 26px;position:relative;color:var(--text)}.incl li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ok);font-weight:800}
+.incl ul.x li::before{content:"–";color:#9aa6bd}[dir=rtl] .incl li{padding:6px 26px 6px 0}
+@media (max-width:700px){.incl{grid-template-columns:1fr}}
+.hero-grid>*,.pf-stage>*,.as-grid>*{min-width:0}.hero h1,.btn{overflow-wrap:anywhere}.btn{white-space:normal;text-align:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.m-phone{inset-inline-end:4px}}
+.hero2 h1{font-size:clamp(2.2rem,4.6vw,3.9rem)}@media (max-width:640px){.pf-d{display:none}}

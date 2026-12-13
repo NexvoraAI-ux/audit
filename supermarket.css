@@ -1,0 +1,15 @@
+
+body{background:#F4F9F1;color:#1E2A1E;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.d-nav{background:#2E7D32;color:#fff}.d-brand{font-weight:800;font-size:1.3rem;color:#fff}
+.hero{padding:clamp(40px,7vw,80px) 0;background:linear-gradient(120deg,#C8E6C9,#FFF3C4)}
+.hero h1{font-size:clamp(2rem,5.5vw,3.6rem);max-width:15ch;color:#1B5E20}
+.d-btn{background:#EF6C00;color:#fff;border-radius:8px}
+h2{font-size:1.8rem;color:#1B5E20}
+.chips button{color:#1B5E20;border-width:2px}.chips button[aria-pressed=true]{background:#2E7D32;color:#fff;border-color:#2E7D32}
+.pr{background:#fff;border:1px solid #cfe3cc;border-radius:12px;overflow:hidden}.pr .art{border-radius:0;aspect-ratio:3/2;background:linear-gradient(135deg,#A5D6A7,#FFE082)}
+.pr:nth-child(2n) .art{background:linear-gradient(135deg,#FFCC80,#EF9A9A)}.pr:nth-child(3n) .art{background:linear-gradient(135deg,#90CAF9,#C5E1A5)}
+.pr .t{padding:12px 14px}.pr .d-btn{width:100%;margin-top:8px;padding:9px}
+#cartBtn{background:#EF6C00;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;margin-inline-start:auto}.d-nav #cartBtn+.d-menu{margin-inline-start:10px}
+#cart{position:fixed;inset-inline-end:14px;top:76px;width:min(340px,100% - 28px);background:#fff;border:2px solid #2E7D32;border-radius:14px;padding:18px;z-index:30;box-shadow:0 20px 50px -20px #000}
+#cart ul{list-style:none;margin:0 0 12px;padding:0}#cart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #bbb}
+.ok{background:#FFF3C4;border:1px solid #2E7D32}.d-foot{background:#1B5E20;color:#dfeedd}
