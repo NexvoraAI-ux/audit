@@ -1,0 +1,13 @@
+
+body{background:#1A120D;color:#F2E8DC;font-family:Georgia,"Times New Roman",serif}
+.d-nav{background:#1A120Dee;border-bottom:1px solid #3a2a1f}.d-brand{font-size:1.3rem;letter-spacing:.04em;color:#E8B86D}
+.hero{min-height:70vh;display:grid;align-items:center;background:radial-gradient(circle at 75% 30%,#5a2f17 0,#1A120D 60%)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:400;max-width:14ch}.hero p{max-width:46ch;opacity:.85}
+.d-btn{background:#E8B86D;color:#1A120D}
+h2{font-weight:400;font-size:2.1rem;color:#E8B86D}
+.chips button{color:#E8B86D}.chips button[aria-pressed=true]{background:#E8B86D;color:#1A120D}
+.dish{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dotted #5b4636}.dish small{display:block;opacity:.65}
+.card{background:#241912;border:1px solid #3a2a1f;border-radius:14px;padding:24px}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #5b4636;background:#1A120D;color:inherit;font:inherit;margin:6px 0 12px}
+.ok{background:#2b3a22}.art{background:linear-gradient(135deg,#7a3b1d,#c98a3d)}
+.d-foot{border-top:1px solid #3a2a1f;opacity:.8}

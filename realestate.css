@@ -1,0 +1,14 @@
+
+body{background:#FFFFFF;color:#12303A;font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.d-nav{background:#fff;border-bottom:1px solid #dbe7ea}.d-brand{color:#0F766E;font-weight:700;letter-spacing:.02em}
+.hero{padding:clamp(56px,9vw,110px) 0;background:linear-gradient(180deg,#E6F4F2,#fff)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:600;max-width:16ch;letter-spacing:-.02em}
+.d-btn{background:#0F766E;color:#fff;border-radius:10px}
+h2{font-weight:600;font-size:1.9rem}
+.chips button{color:#0F766E;border-color:#0F766E}.chips button[aria-pressed=true]{background:#0F766E;color:#fff}
+select{padding:10px;border-radius:8px;border:1px solid #b5cfd2;font:inherit}
+.home{border:1px solid #dbe7ea;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 30px -20px #0F766E}
+.home .art{border-radius:0;aspect-ratio:16/10;background:linear-gradient(135deg,#9fd8d1,#0F766E)}.home .t{padding:16px 18px}
+.home b{color:#0F766E;font-size:1.25rem}.badge{display:inline-block;font-size:.78rem;background:#E6F4F2;color:#0F766E;border-radius:99px;padding:3px 10px}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.d-foot{background:#12303A;color:#cfe3e6}
