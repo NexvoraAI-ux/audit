@@ -21,3 +21,7 @@ footer.d-foot{padding:28px 0;font-size:.9rem}
 @media (max-width:760px){.d-menu{display:block}.d-links{display:none;position:absolute;inset-inline:0;top:100%;flex-direction:column;gap:0;padding:8px 18px 16px}.d-links.open{display:flex}.d-links a{padding:12px 0}.g2,.g3,.g4{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 h1,h2,h3{overflow-wrap:anywhere}@media (max-width:760px){h2{font-size:1.6rem}}
+/* bar on every demonstration: label, home, 3D page, contact */
+.d-banner{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center}.d-banner span{flex:0 1 auto}.d-banner a{margin-inline-start:0;display:inline-flex;align-items:center;min-height:32px}.d-banner a.cta{background:#1F4FD8;color:#fff;border-radius:8px;padding:0 14px;font-weight:600;text-decoration:none}@media (max-width:640px){.d-banner{font-size:12px;padding:6px 10px;gap:0 14px}.d-banner span{flex-basis:100%}}
+
+.nx-cta{background:#0A1733;color:#fff;padding:44px 18px;text-align:center;font-family:system-ui,Segoe UI,Arial,sans-serif}.nx-cta h2{color:#fff;margin:0 0 8px;font-size:1.6rem}.nx-cta p{color:#C9D1DD;margin:0 auto 18px;max-width:560px}.nx-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;margin:5px;border-radius:10px;font-weight:600;text-decoration:none;color:#fff;border:1px solid #5b6f9c}.nx-cta a.cta{background:#1F4FD8;border-color:#1F4FD8}

@@ -12,7 +12,7 @@ else { try { var sc = NX.create(cv, { maxDpr: window.innerWidth < 700 ? 1.25 : 1
   sc.start(); document.body.setAttribute('data-hero3d', '1'); window.__nx = sc; } catch (e) { lite(); } }
 /* overlay */
 var ov = document.getElementById('ov'), f = document.getElementById('ovF'), t = document.getElementById('ovT'), tab = document.getElementById('ovTab'), lastBtn = null;
-var files = { auto: 'd3-auto.html', parfum: 'd3-parfum.html', burger: 'd3-burger.html', villa: 'd3-villa.html', horloge: 'd3-horloge.html', tech: 'd3-tech.html' };
+var files = { auto: 'd3-auto.html', parfum: 'd3-parfum.html', burger: 'd3-burger.html', villa: 'd3-villa.html', horloge: 'd3-horloge.html', tech: 'd3-tech.html', mode: 'd3-mode.html', meubel: 'd3-meubel.html' };
 function openDemo(k, btn) { lastBtn = btn; var T = window.NX.t; t.textContent = T('t3.' + k); f.src = files[k] + (/[?&]force3d=1/.test(location.search) ? '?force3d=1&nolimit=1' : ''); tab.href = files[k]; ov.hidden = false; document.body.classList.add('ovo'); document.getElementById('ovX').focus(); }
 function closeDemo() { ov.hidden = true; f.src = 'about:blank'; document.body.classList.remove('ovo'); if (lastBtn) lastBtn.focus(); }
 Array.prototype.forEach.call(document.querySelectorAll('[data-demo]'), function (b) { b.addEventListener('click', function () { openDemo(b.getAttribute('data-demo'), b); }); });

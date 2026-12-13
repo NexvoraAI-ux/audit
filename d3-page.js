@@ -27,6 +27,7 @@ else {
   try {
     sc = NX.create(canvas, { maxDpr: window.innerWidth < 700 ? 1.5 : 2 });
     if (!sc) throw new Error('no context');
+    var phone = function () { var m = window.innerWidth <= 820 && window.innerWidth < window.innerHeight; sc.fit = m ? 1.1 : 0; sc.lift = m && body.classList.contains('has-cfg') ? .16 : 0; }; phone(); window.addEventListener('resize', phone);
     ctl = NX.scenes[name](sc, { small: window.innerWidth < 700 });
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) sc.auto = 0;
     if (trackEl) track = NX.scrollTrack(trackEl, 5);

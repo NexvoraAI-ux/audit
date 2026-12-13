@@ -5,8 +5,8 @@ var CFG={
   // Switch both flags to true ONLY after the domain works over HTTPS and sales@ receives mail (send yourself a test).
   ordersApi:'',                   // public URL of the order backend (Cloudflare Worker). Empty = online ordering closed, quotation form shown.
   domainLive:false,
-  mailLive:false,
-  emailOld:'hallakk111@gmail.com',
+  mailLive:true,                  // sales@ tested on 13 Dec 2026: receives and sends
+  formApi:'',                     // Google Apps Script address (ends in /exec). Empty = the visitor's email app opens with the request ready to send.
   emailNew:'sales@nexvoraaistudio.com',
   siteNew:'https://www.nexvoraaistudio.com',
   stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00',maint:'https://buy.stripe.com/fZu8wOaa1g2l8qu8qobsc05',pk:{starter:'https://buy.stripe.com/7sY28qci95nH5eidKIbsc02',business:'https://buy.stripe.com/eVq7sK5TL17r0Y20XWbsc03',premium:'https://buy.stripe.com/eVq5kC6XP4jD6im9usbsc04'}},      // paste Stripe Payment Link URLs here once live
@@ -16,7 +16,7 @@ var CFG={
   guarantee:false,               // set true only after legal review of the refund terms
   legal:'Hallak bv · VAT/enterprise no. BE1038952251 · Brusselsestraat 122, 9200 Dendermonde, Belgium'                       // company legal details line for the footer, once supplied
 };
-CFG.email=CFG.mailLive?CFG.emailNew:CFG.emailOld;
+CFG.email=CFG.emailNew;
 var T=window.NX_T,L=window.NX_LANGS;
 var depth=document.documentElement.getAttribute('data-depth')||'';   // '' or '../'
 function q(s,r){return (r||document).querySelector(s)}
@@ -168,13 +168,24 @@ function reqLinks(){
   if(m)setTimeout(function(){applyReq(m[1]);var c=q('#contact');if(c&&location.hash==='#contact')c.scrollIntoView()},0);
 }
 function msgBox(f,cls){return q(cls,f)}
+function one(v){return String(v||'').replace(/[ \t]*[\r\n]+[ \t]*/g,' / ').trim()}
+/* request to sales@: through the Google form address when set, otherwise (or when that fails) through the visitor's own email app */
+function sendForm(f,b,ok,btn){
+  var form={assessment:'Free website assessment',consultation:'Consultation request'}[b.type]||{quote:'Quotation request',consult:'Consultation request',proposal:'Design proposal request'}[reqKey]||'Contact request';
+  var msg=b.type==='consultation'?'Introductory call, preferred day '+b.day+', preferred time '+b.slot:one(b.message)||'Free website assessment requested';
+  function mail(){location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('New form submission: '+form)+'&body='+encodeURIComponent('Name: '+one(b.name)+'\nEmail: '+one(b.email)+'\nWebsite: '+(one(b.website)||'-')+'\nInterested in: '+(one(b.topic)||form)+'\nMessage: '+msg);
+    ok.hidden=false;ok.textContent=t('ct.sent')+' '+CFG.email}
+  if(!CFG.formApi){mail();return}
+  btn.disabled=true;
+  fetch(CFG.formApi,{method:'POST',body:new URLSearchParams({form:form,name:b.name,email:b.email,website:b.website,topic:b.topic||form,message:msg,lang:lang,company_url:b.hp})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error('x');ok.hidden=false;ok.textContent=t('fm.ok');f.reset()}).catch(mail).then(function(){btn.disabled=false});
+}
 function submitLead(f){
   var ok=q('.okmsg',f),er=q('.errmsg',f),btn=q('button[type=submit]',f);ok.hidden=true;er.hidden=true;
   var d=new FormData(f);
   if(!f.checkValidity()){f.reportValidity();return}
   var api=(CFG.ordersApi||'').replace(/\/$/,'');
-  if(!api){er.hidden=false;er.textContent=t('fm.noapi')+' ';var a=document.createElement('a');a.href='mailto:'+CFG.email;a.textContent=CFG.email;er.appendChild(a);return}
   var body={type:f.getAttribute('data-type'),name:d.get('name'),email:d.get('email'),website:d.get('website')||'',phone:'',message:d.get('message')||'',day:d.get('day')||'',slot:d.get('slot')||'',topic:d.get('topic')||'',lang:lang,hp:d.get('hp')||'',consent:!!d.get('consent'),t:Date.now()-(f._t0||Date.now())};
+  if(!api){sendForm(f,body,ok,btn);return}
   if(body.type==='quote'&&reqKey)body.topic=(body.topic||'')+' ['+reqKey+']';
   btn.disabled=true;var old=btn.textContent;btn.textContent=t('fm.sending');
   fetch(api+'/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
@@ -210,4 +221,7 @@ function beforeAfter(){
   r.addEventListener('input',u);u();
 }
 chrome();header();apply();portfolio();beforeAfter();consoleDemo();tabs();bot();booking();flow();forms();reqLinks();
+/* arriving from a demo at e.g. #contact: texts and images load after the first jump, so go to the right place again */
+function anchor(){var h=location.hash,e=h.length>1&&document.getElementById(h.slice(1)),moved=false;if(!e)return;['wheel','touchstart','keydown','pointerdown'].forEach(function(x){window.addEventListener(x,function(){moved=true},{passive:true,once:true})});[60,500,1300].forEach(function(ms){setTimeout(function(){if(!moved)e.scrollIntoView({behavior:'instant',block:'start'})},ms)})}
+anchor();
 })();

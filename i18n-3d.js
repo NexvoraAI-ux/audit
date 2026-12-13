@@ -3,10 +3,10 @@
 var A={
 'nav.3d':['3D websites','3D-websites','Sites 3D','مواقع ثلاثية الأبعاد'],
 'seo3.title':['Interactive 3D websites | NEXVORA AI Studio','Interactieve 3D-websites laten maken | NEXVORA AI Studio','Sites web 3D interactifs | NEXVORA AI Studio','مواقع ثلاثية الأبعاد تفاعلية | NEXVORA AI Studio'],
-'seo3.desc':['Premium interactive 3D websites and immersive digital experiences for businesses in Belgium and the Netherlands. Six live demonstration projects.','Premium interactieve 3D-websites en immersieve ervaringen voor bedrijven in België en Nederland. Zes live demonstratieprojecten.','Sites web 3D interactifs premium et expériences immersives pour les entreprises en Belgique et aux Pays-Bas. Six démonstrations en direct.','مواقع ثلاثية الأبعاد تفاعلية وتجارب رقمية غامرة للشركات في بلجيكا وهولندا. ستة مشاريع تجريبية مباشرة.'],
+'seo3.desc':['Premium interactive 3D websites and immersive digital experiences for businesses in Belgium and the Netherlands. Eight live demonstration projects.','Premium interactieve 3D-websites en immersieve ervaringen voor bedrijven in België en Nederland. Acht live demonstratieprojecten.','Sites web 3D interactifs premium et expériences immersives pour les entreprises en Belgique et aux Pays-Bas. Huit démonstrations en direct.','مواقع ثلاثية الأبعاد تفاعلية وتجارب رقمية غامرة للشركات في بلجيكا وهولندا. ثمانية مشاريع تجريبية مباشرة.'],
 't3.badge':['New: premium 3D websites','Nieuw: premium 3D-websites','Nouveau : sites 3D premium','جديد: مواقع ثلاثية الأبعاد متميزة'],
 't3.title':['Interactive 3D websites that nobody forgets.','Interactieve 3D-websites die niemand vergeet.','Des sites 3D interactifs que personne n’oublie.','مواقع ثلاثية الأبعاد تفاعلية لا تُنسى.'],
-'t3.sub':['Rotating products, configurators and immersive scroll stories, built for your brand. Try six live demonstration projects.','Draaiende producten, configurators en immersieve scrollverhalen, gebouwd voor uw merk. Probeer zes live demonstratieprojecten.','Produits rotatifs, configurateurs et récits immersifs au défilement, conçus pour votre marque. Essayez six démonstrations en direct.','منتجات دوّارة وأدوات تخصيص وقصص غامرة مع التمرير، مصممة لعلامتك. جرّب ستة مشاريع تجريبية مباشرة.'],
+'t3.sub':['Rotating products, configurators and immersive scroll stories, built for your brand. Try eight live demonstration projects.','Draaiende producten, configurators en immersieve scrollverhalen, gebouwd voor uw merk. Probeer acht live demonstratieprojecten.','Produits rotatifs, configurateurs et récits immersifs au défilement, conçus pour votre marque. Essayez huit démonstrations en direct.','منتجات دوّارة وأدوات تخصيص وقصص غامرة مع التمرير، مصممة لعلامتك. جرّب ثمانية مشاريع تجريبية مباشرة.'],
 't3.cta1':['Try the live demos','Probeer de live demo’s','Essayer les démos en direct','جرّب العروض المباشرة'],
 't3.cta2':['Request a quotation','Vraag een offerte aan','Demander un devis','اطلب عرض سعر'],
 't3.hint':['Move your mouse or finger over the scene.','Beweeg uw muis of vinger over de scène.','Bougez la souris ou le doigt sur la scène.','حرّك الفأرة أو إصبعك فوق المشهد.'],
@@ -24,8 +24,8 @@ var A={
 't3.b5p':['The 3D scene adapts to the device. Slower devices automatically get a lightweight version.','De 3D-scène past zich aan het toestel aan. Tragere toestellen krijgen automatisch een lichte versie.','La scène 3D s’adapte à l’appareil. Les appareils lents reçoivent automatiquement une version légère.','يتكيّف المشهد مع الجهاز. الأجهزة البطيئة تحصل تلقائياً على نسخة خفيفة.'],
 't3.b6h':['Clear brand positioning','Duidelijke merkpositionering','Un positionnement de marque clair','تموضع واضح للعلامة'],
 't3.b6p':['Show that your business is modern, careful and premium.','Toon dat uw bedrijf modern, zorgvuldig en premium is.','Montrez que votre entreprise est moderne, soignée et premium.','أظهر أن شركتك عصرية ودقيقة ومتميزة.'],
-'t3.gal.title':['Six live demonstration projects','Zes live demonstratieprojecten','Six démonstrations en direct','ستة مشاريع تجريبية مباشرة'],
-'t3.gal.sub':['These are demonstration projects with fictional brands, not client projects. Open one in full screen and try it.','Dit zijn demonstratieprojecten met fictieve merken, geen klantenprojecten. Open er één op volledig scherm en probeer het.','Ce sont des projets de démonstration avec des marques fictives, pas des projets clients. Ouvrez-en un en plein écran et essayez-le.','هذه مشاريع تجريبية بعلامات خيالية وليست مشاريع عملاء. افتح أحدها بملء الشاشة وجرّبه.'],
+'t3.gal.title':['Eight live demonstration projects','Acht live demonstratieprojecten','Huit démonstrations en direct','ثمانية مشاريع تجريبية مباشرة'],
+'t3.gal.sub':['These are demonstration projects with fictional brands, not client projects. Open one in full screen and try it.','Dit zijn demonstratieprojecten met fictieve merken, geen klantenprojecten. Open er één op volledig scherm en probeer het.','Ce sont des projets de démonstration avec des marques fictives, pas des projets clients. Ouvrez-en un en plein écran et essayez-le.','هذه مشاريع تجريبية بعلامات خيالية وليسبع مشاريع عملاء. افتح أحدها بملء الشاشة وجرّبه.'],
 't3.demo':['Demonstration project','Demonstratieproject','Projet de démonstration','مشروع تجريبي'],
 't3.open':['Open full screen','Open op volledig scherm','Ouvrir en plein écran','افتح بملء الشاشة'],
 't3.tab':['Open in new tab','Open in nieuw tabblad','Ouvrir dans un nouvel onglet','افتح في تبويب جديد'],
@@ -35,6 +35,10 @@ var A={
 't3.auto.d':['Rotating 3D sports car with colour, finish and wheel configurator.','Draaiende 3D-sportwagen met configurator voor kleur, afwerking en velgen.','Voiture de sport 3D rotative avec configurateur de couleur, finition et jantes.','سيارة رياضية ثلاثية الأبعاد دوّارة مع أداة تخصيص اللون والطلاء والعجلات.'],
 't3.parfum':['Luxury perfume','Luxe parfum','Parfum de luxe','عطر فاخر'],
 't3.parfum.d':['Floating 3D bottles, glass and liquid, with cinematic colour changes.','Zwevende 3D-flessen, glas en vloeistof, met filmische kleurwissels.','Flacons 3D flottants, verre et liquide, avec changements de couleur cinématographiques.','قوارير ثلاثية الأبعاد عائمة من الزجاج والسائل مع تغيّرات لونية سينمائية.'],
+'t3.mode':['Fashion','Mode','Mode','أزياء'],
+'t3.mode.d':['A 3D handbag with leather colour, metal and shoulder strap configurator.','Een 3D-handtas met configurator voor leerkleur, metaal en schouderketting.','Un sac à main 3D avec configurateur de cuir, de métal et de chaîne.','حقيبة يد ثلاثية الأبعاد مع أداة تخصيص لون الجلد والمعدن والسلسلة.'],
+'t3.meubel':['Furniture','Meubelen','Meubles','أثاث'],
+'t3.meubel.d':['A 3D showroom with a sofa configurator: model, upholstery and legs.','Een 3D-showroom met zetelconfigurator: model, bekleding en poten.','Un showroom 3D avec configurateur de canapé : modèle, revêtement et pieds.','صالة عرض ثلاثية الأبعاد مع أداة تخصيص أريكة: الطراز والقماش والأرجل.'],
 't3.burger':['Restaurant','Restaurant','Restaurant','مطعم'],
 't3.burger.d':['An exploded 3D burger with animated ingredients and steam.','Een exploderende 3D-burger met geanimeerde ingrediënten en stoom.','Un burger 3D éclaté avec ingrédients animés et vapeur.','برغر ثلاثي الأبعاد مفكك مع مكونات متحركة وبخار.'],
 't3.villa':['Real estate','Vastgoed','Immobilier','عقارات'],
@@ -81,7 +85,7 @@ var A={
 't3.form.msg':['What do you want to show in 3D?','Wat wilt u in 3D tonen?','Que voulez-vous montrer en 3D ?','ماذا تريد أن تعرض بالأبعاد الثلاثة؟'],
 't3.rm':['Reduced motion is on: animations are calmer.','Beperkte beweging staat aan: animaties zijn rustiger.','Mouvement réduit activé : animations plus calmes.','الحركة المخفّضة مفعّلة: الرسوم أهدأ.'],
 't3.home.h':['Interactive 3D websites','Interactieve 3D-websites','Sites web 3D interactifs','مواقع ثلاثية الأبعاد تفاعلية'],
-'t3.home.p':['Rotating products, configurators and immersive stories. Try six live demonstration projects.','Draaiende producten, configurators en immersieve verhalen. Probeer zes live demonstratieprojecten.','Produits rotatifs, configurateurs et récits immersifs. Essayez six démonstrations en direct.','منتجات دوّارة وأدوات تخصيص وقصص غامرة. جرّب ستة مشاريع تجريبية مباشرة.'],
+'t3.home.p':['Rotating products, configurators and immersive stories. Try eight live demonstration projects.','Draaiende producten, configurators en immersieve verhalen. Probeer acht live demonstratieprojecten.','Produits rotatifs, configurateurs et récits immersifs. Essayez huit démonstrations en direct.','منتجات دوّارة وأدوات تخصيص وقصص غامرة. جرّب ثمانية مشاريع تجريبية مباشرة.'],
 't3.home.b':['Discover 3D websites','Ontdek 3D-websites','Découvrir les sites 3D','اكتشف مواقع 3D']
 };
 for(var k in A)window.NX_T[k]=A[k];
