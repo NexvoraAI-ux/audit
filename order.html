@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-depth="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order your website | Nexvora AI</title>
+<meta name="description" content="Order a professional website online.">
+<meta name="theme-color" content="#0A1733">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.workers.dev https://*.nexvoraaistudio.com; form-action 'self' mailto:; base-uri 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A1733'/%3E%3Cpath d='M9 23V9l14 14V9' fill='none' stroke='%23C9D1DD' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main id="main"><section class="sp-hero" style="padding-bottom:24px"><div class="wrap"><a class="crumb" href="index.html#packages" data-i18n="pk.title">Website packages</a><h1 data-i18n="or.title">Order your website</h1><ol class="or-steps" id="orSteps"><li data-i18n="or.s1"></li><li data-i18n="or.s2"></li><li data-i18n="or.s3"></li></ol></div></section>
+<section style="padding-top:8px"><div class="wrap or-wrap">
+<div class="okmsg or-test" id="orTest" hidden data-i18n="or.test"></div>
+<div id="orClosed" class="panel" hidden><p data-i18n="or.closed"></p><a class="btn btn-primary" href="index.html?req=quote#contact" data-req="quote" data-i18n="or.closed.b"></a></div>
+<div class="or-grid"><div>
+<form class="panel" id="orForm" novalidate>
+<div class="field"><label data-i18n="or.pkg"></label><div class="or-pick" id="orPick" role="group"></div></div>
+<div class="two"><div class="field"><label for="on" data-i18n="or.name"></label><input id="on" name="name" required autocomplete="name" maxlength="120"></div><div class="field"><label for="oe" data-i18n="or.email"></label><input id="oe" name="email" type="email" required autocomplete="email" maxlength="254"></div></div>
+<div class="two or-full"><div class="field"><label for="oc" data-i18n="or.company"></label><input id="oc" name="company" required autocomplete="organization" maxlength="160"></div><div class="field"><label for="op" data-i18n="or.phone"></label><input id="op" name="phone" type="tel" required autocomplete="tel" maxlength="40"></div></div>
+<div class="field or-full"><label for="or" data-i18n="or.req"></label><textarea id="or" name="requirements" required maxlength="3000" data-i18n-ph="or.req.ph"></textarea></div>
+<label class="or-chk or-full"><input type="checkbox" id="om"><span data-i18n="or.maint"></span></label>
+<div class="or-err" id="orErr1" role="alert" hidden></div>
+<button class="btn btn-primary" type="submit" data-i18n="or.next"></button></form>
+<div class="panel" id="orReview" hidden>
+<h3 data-i18n="or.scope"></h3><ul class="ticks" id="orScope"></ul>
+<div class="or-total"><span data-i18n="or.total"></span><b id="orTotal"></b></div>
+<h3 data-i18n="or.terms.h" style="margin-top:26px"></h3><ul class="or-terms"><li data-i18n="or.t1"></li><li data-i18n="or.t2"></li><li data-i18n="or.t3"></li><li data-i18n="or.t4"></li><li data-i18n="or.t5"></li><li data-i18n="or.t6"></li><li data-i18n="or.t7"></li></ul>
+<p><a href="terms.html#packages" target="_blank" rel="noopener" data-i18n="or.full"></a></p>
+<label class="or-chk"><input type="checkbox" id="oa"><span data-i18n="or.accept"></span></label>
+<label class="or-chk"><input type="checkbox" id="os"><span data-i18n="or.start"></span></label>
+<div class="or-err" id="orErr2" role="alert" hidden></div>
+<div class="or-btns"><button class="btn btn-line" type="button" id="orBack" data-i18n="or.back"></button><button class="btn btn-primary" type="button" id="orPay" data-i18n="or.pay"></button></div>
+<p class="or-secure" data-i18n="or.secure"></p><p class="or-secure or-link" hidden data-i18n="or.linknote"></p></div>
+</div>
+<aside class="panel or-sum" id="orSum"></aside></div></div></section></main>
+<div id="ftr"></div>
+<script src="i18n.js"></script>
+<script src="i18n-web.js"></script>
+<script src="i18n-shop.js"></script>
+<script src="site.js"></script>
+<script src="shop.js"></script>
+</body></html>

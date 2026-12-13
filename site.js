@@ -3,12 +3,13 @@
 'use strict';
 var CFG={
   // Switch both flags to true ONLY after the domain works over HTTPS and sales@ receives mail (send yourself a test).
+  ordersApi:'',                   // public URL of the order backend (Cloudflare Worker). Empty = online ordering closed, quotation form shown.
   domainLive:false,
   mailLive:false,
   emailOld:'hallakk111@gmail.com',
   emailNew:'sales@nexvoraaistudio.com',
   siteNew:'https://www.nexvoraaistudio.com',
-  stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00'},      // paste Stripe Payment Link URLs here once live
+  stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00',maint:'https://buy.stripe.com/fZu8wOaa1g2l8qu8qobsc05',pk:{starter:'https://buy.stripe.com/7sY28qci95nH5eidKIbsc02',business:'https://buy.stripe.com/eVq7sK5TL17r0Y20XWbsc03',premium:'https://buy.stripe.com/eVq5kC6XP4jD6im9usbsc04'}},      // paste Stripe Payment Link URLs here once live
   guarantee:false,               // set true only after legal review of the refund terms
   legal:'Hallak bv · VAT/enterprise no. BE1038952251 · Brusselsestraat 122, 9200 Dendermonde, Belgium'                       // company legal details line for the footer, once supplied
 };
@@ -34,7 +35,7 @@ function chrome(){
    '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0A1733"/><path d="M9 23V9l14 14V9" fill="none" stroke="#C9D1DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#4B78FF"/></svg>'+
    'Nexvora<small>AI</small></a>'+
    '<nav class="nav" id="nav" aria-label="Main">'+
-   '<a href="'+depth+'index.html#services" data-i18n="nav.services"></a><a href="'+depth+'website.html" data-i18n="nav.web"></a><a href="'+depth+'index.html#demos" data-i18n="nav.demos"></a>'+
+   '<a href="'+depth+'index.html#services" data-i18n="nav.services"></a><a href="'+depth+'website.html" data-i18n="nav.web"></a><a href="'+depth+'index.html#packages" data-i18n="nav.packages"></a><a href="'+depth+'index.html#demos" data-i18n="nav.demos"></a>'+
    '<a href="'+depth+'index.html#pricing" data-i18n="nav.pricing"></a><a href="'+depth+'index.html#faq" data-i18n="nav.faq"></a><a href="'+depth+'index.html#contact" data-i18n="nav.contact"></a></nav>'+
    '<div class="hdr-end"><div class="lang" role="group" aria-label="Language">'+L.map(function(l){return '<button type="button" data-l="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>'}).join('')+'</div>'+
    '<a class="btn btn-primary btn-sm" href="'+depth+'index.html#contact" data-i18n="nav.cta"></a></div>'+
@@ -62,6 +63,7 @@ function setLang(l){lang=l;store('nx-lang',l);apply()}
 
 /* order links: Stripe link if set, else prepared email */
 function setOrders(){
+  qa('[data-maint]').forEach(function(a){var l=CFG.stripe.maint;if(l){a.href=l;a.target='_blank';a.rel='noopener';a.hidden=false}else a.hidden=true});
   qa('[data-order]').forEach(function(a){
     var p=a.getAttribute('data-order'),link=CFG.stripe[p];
     if(link){a.href=link;a.target='_blank';a.rel='noopener';return}
