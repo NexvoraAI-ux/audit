@@ -1,0 +1,14 @@
+name = "nexvora-orders"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_URL = "https://nexvoraai-ux.github.io/audit"          # change to https://www.nexvoraaistudio.com once HTTPS works
+ALLOWED_ORIGINS = "https://nexvoraai-ux.github.io,https://www.nexvoraaistudio.com"
+LIVE_ENABLED = "no"                                         # stays "no" until the owner approves live payments
+MAIL_FROM = "NEXVORA AI <sales@nexvoraaistudio.com>"
+NOTIFY_TO = "sales@nexvoraaistudio.com"
+
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "REPLACE_WITH_KV_ID"
