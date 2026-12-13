@@ -22,5 +22,6 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !o
 /* prices (shown only when the owner has approved them in site.js: CFG.price3d) */
 function prices() { var C = window.NX.CFG, T = window.NX.t, l = window.NX.lang();
   Array.prototype.forEach.call(document.querySelectorAll('[data-p3]'), function (e) { var v = +e.getAttribute('data-p3'); e.textContent = C.price3d ? T('t3.from') + ' €' + v.toLocaleString(l === 'ar' ? 'en' : l) : T('t3.onreq'); }); }
+Array.prototype.forEach.call(document.querySelectorAll('[data-b3]'),function(a){var C0=window.NX.CFG,l=C0.stripe3d&&C0.stripe3d[a.getAttribute('data-b3')];if(C0.sell3d&&C0.price3d&&l){a.href=l;a.hidden=false}});
 document.addEventListener('nx-lang', prices); prices();
 })();

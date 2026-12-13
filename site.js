@@ -10,6 +10,8 @@ var CFG={
   emailNew:'sales@nexvoraaistudio.com',
   siteNew:'https://www.nexvoraaistudio.com',
   stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00',maint:'https://buy.stripe.com/fZu8wOaa1g2l8qu8qobsc05',pk:{starter:'https://buy.stripe.com/7sY28qci95nH5eidKIbsc02',business:'https://buy.stripe.com/eVq7sK5TL17r0Y20XWbsc03',premium:'https://buy.stripe.com/eVq5kC6XP4jD6im9usbsc04'}},      // paste Stripe Payment Link URLs here once live
+  sell3d:false,                  // owner approval needed: true shows the 3D Landing Page order button (live Stripe link below)
+  stripe3d:{landing:'https://buy.stripe.com/9B68wOaa1bM5eOSbCAbsc06',business:'https://buy.stripe.com/dRm8wOdmdcQ9cGK220bsc07',premium:'https://buy.stripe.com/28E00iaa1g2lcGK7mkbsc08'}, // verified live-mode checkouts: 3D Landing Page EUR 999, Interactive 3D Business Website EUR 1,999
   price3d:false,                 // set true only after the owner approves the 3D starting prices (profitability check)
   guarantee:false,               // set true only after legal review of the refund terms
   legal:'Hallak bv · VAT/enterprise no. BE1038952251 · Brusselsestraat 122, 9200 Dendermonde, Belgium'                       // company legal details line for the footer, once supplied
