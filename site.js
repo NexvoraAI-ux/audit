@@ -193,7 +193,7 @@ function portfolio(){
   var tb=qa('#pfTabs button');if(!tb.length)return;
   var D=q('#pfDesk'),M=q('#pfMob'),O=q('#pfOpen'),N=q('#pfName'),P=q('#pfDesc'),cur='restaurant';
   function show(id,focus){cur=id;tb.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-d')===id)});
-    D.src=M.src='demos/'+id+'.html';O.href='demos/'+id+'.html';N.textContent=t('pf.'+id);P.textContent=t('pf.'+id+'.d')}
+    D.src=M.src=id+'.html';O.href=id+'.html';N.textContent=t('pf.'+id);P.textContent=t('pf.'+id+'.d')}
   tb.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-d'))})});
   document.addEventListener('nx-lang',function(){N.textContent=t('pf.'+cur);P.textContent=t('pf.'+cur+'.d')});
   function fit(){[[D,1280,800],[M,390,844]].forEach(function(x){var f=x[0].parentNode,w=f.clientWidth-(f.classList.contains('pf-m')?10:0);if(!w)return;var k=w/x[1];x[0].style.transform='scale('+k+')';x[0].style.marginBottom=(-(x[2]-x[2]*k))+'px';x[0].style.height=x[2]+'px';x[0].style.width=x[1]+'px';f.style.height=(x[2]*k+30)+'px'})}
