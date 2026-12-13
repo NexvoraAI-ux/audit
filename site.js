@@ -2,18 +2,24 @@
 (function(){
 'use strict';
 var CFG={
-  email:'hallakk111@gmail.com',
+  // Switch both flags to true ONLY after the domain works over HTTPS and sales@ receives mail (send yourself a test).
+  domainLive:false,
+  mailLive:false,
+  emailOld:'hallakk111@gmail.com',
+  emailNew:'sales@nexvoraaistudio.com',
+  siteNew:'https://www.nexvoraaistudio.com',
   stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00'},      // paste Stripe Payment Link URLs here once live
   guarantee:false,               // set true only after legal review of the refund terms
   legal:'Hallak bv · VAT/enterprise no. BE1038952251 · Brusselsestraat 122, 9200 Dendermonde, Belgium'                       // company legal details line for the footer, once supplied
 };
+CFG.email=CFG.mailLive?CFG.emailNew:CFG.emailOld;
 var T=window.NX_T,L=window.NX_LANGS;
 var depth=document.documentElement.getAttribute('data-depth')||'';   // '' or '../'
 function q(s,r){return (r||document).querySelector(s)}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 var lang=(function(){
-  var m=/[?&]lang=(en|nl|fr|ar)/.exec(location.search);if(m)return m[1];
+  var m=/[?&]lang=(en|nl|fr|ar)/.exec(location.search);if(m){store('nx-lang',m[1]);return m[1]}
   var s=store('nx-lang');if(s&&L.indexOf(s)>-1)return s;
   var n=(navigator.language||'en').slice(0,2);return L.indexOf(n)>-1?n:'en';
 })();
@@ -28,7 +34,7 @@ function chrome(){
    '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0A1733"/><path d="M9 23V9l14 14V9" fill="none" stroke="#C9D1DD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="9" r="2.4" fill="#4B78FF"/></svg>'+
    'Nexvora<small>AI</small></a>'+
    '<nav class="nav" id="nav" aria-label="Main">'+
-   '<a href="'+depth+'index.html#services" data-i18n="nav.services"></a><a href="'+depth+'index.html#demos" data-i18n="nav.demos"></a>'+
+   '<a href="'+depth+'index.html#services" data-i18n="nav.services"></a><a href="'+depth+'website.html" data-i18n="nav.web"></a><a href="'+depth+'index.html#demos" data-i18n="nav.demos"></a>'+
    '<a href="'+depth+'index.html#pricing" data-i18n="nav.pricing"></a><a href="'+depth+'index.html#faq" data-i18n="nav.faq"></a><a href="'+depth+'index.html#contact" data-i18n="nav.contact"></a></nav>'+
    '<div class="hdr-end"><div class="lang" role="group" aria-label="Language">'+L.map(function(l){return '<button type="button" data-l="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>'}).join('')+'</div>'+
    '<a class="btn btn-primary btn-sm" href="'+depth+'index.html#contact" data-i18n="nav.cta"></a></div>'+
@@ -139,12 +145,28 @@ function flow(){
 }
 
 /* contact forms: open prepared email (no server needed) */
+var reqKey=null;
+function applyReq(k){
+  var f=q('#contactForm');if(!f||!/^(quote|consult|proposal)$/.test(k||''))return false;
+  reqKey=k;var tp=q('#topic'),m=q('#cm');
+  if(tp){tp.value=t('svc.web.name')}
+  if(m){m.value=t('req.'+k+'.msg')}
+  return true;
+}
+function reqLinks(){
+  var m=/[?&]req=(quote|consult|proposal)/.exec(location.search);
+  document.addEventListener('nx-lang',function(){if(reqKey){var m2=q('#cm');var tp=q('#topic');if(tp)tp.value=t('svc.web.name');if(m2&&/\n$/.test(m2.value))m2.value=t('req.'+reqKey+'.msg')}});
+  qa('a[data-req]').forEach(function(a){a.addEventListener('click',function(e){
+    if(q('#contactForm')){e.preventDefault();applyReq(a.getAttribute('data-req'));history.replaceState(null,'','#contact');var c=q('#contact');if(c)c.scrollIntoView({behavior:'smooth'});var n=q('#cn');if(n)setTimeout(function(){n.focus({preventScroll:true})},500)}})});
+  if(m)setTimeout(function(){applyReq(m[1]);var c=q('#contact');if(c&&location.hash==='#contact')c.scrollIntoView()},0);
+}
 function forms(){
   var f=q('#contactForm');
   if(f)f.addEventListener('submit',function(e){e.preventDefault();
     var d=new FormData(f);
+    var sub='Enquiry from nexvora site: '+d.get('topic');if(reqKey)sub=t('req.'+reqKey+'.sub');
     var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nWebsite: '+(d.get('web')||'-')+'\nInterested in: '+d.get('topic')+'\n\n'+d.get('msg');
-    location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Enquiry from nexvora site: '+d.get('topic'))+'&body='+encodeURIComponent(body);
+    location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
     q('#contactOk').hidden=false});
   var c=q('#callForm');
   if(c){var di=q('#callDate');if(di){var m=new Date(Date.now()+864e5);di.min=m.toISOString().slice(0,10)}
@@ -156,5 +178,5 @@ function forms(){
     document.addEventListener('nx-lang',build);build()}
 }
 
-chrome();header();apply();consoleDemo();tabs();bot();booking();flow();forms();
+chrome();header();apply();consoleDemo();tabs();bot();booking();flow();forms();reqLinks();
 })();

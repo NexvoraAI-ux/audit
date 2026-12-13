@@ -239,3 +239,51 @@ label{display:block;font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 }
+
+/* professional website development */
+.wd{padding:clamp(56px,8vw,104px) 0}
+.wd-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.wd h2,.wd-top h1{margin:0 0 16px;letter-spacing:-.03em;line-height:1.08;color:var(--ink);font-weight:620}
+.wd h2{font-size:clamp(1.9rem,4vw,3rem)}
+.wd-top h1{font-size:clamp(2.1rem,4.6vw,3.5rem);max-width:16ch}
+.wd-lead,.wd-top .lead{color:var(--muted);font-size:1.15rem;max-width:52ch;margin:0 0 26px}
+.wd-act{display:flex;gap:12px;flex-wrap:wrap}
+.wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.wd-card{background:#fff;padding:26px 26px 28px;border:1px solid var(--line);border-radius:18px}
+.wd-card svg{color:var(--blue);margin-bottom:14px}
+.wd-card h3{margin:0 0 8px;font-size:1.08rem;letter-spacing:-.01em}
+.wd-card p{margin:0;color:var(--muted);font-size:.97rem}
+.wd-h3{font-size:1.5rem;letter-spacing:-.02em;margin:clamp(40px,6vw,72px) 0 20px}
+.wd-ctas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wd-cta{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:18px;background:var(--navy);color:#fff;transition:transform .18s,background .18s}
+.wd-cta:hover{background:var(--navy2);transform:translateY(-2px);text-decoration:none}
+.wd-cta b{font-size:1.1rem;font-weight:620}
+.wd-cta span{color:#B9C6E0;font-size:.95rem}
+.wd-cta::after{content:"";width:28px;height:2px;background:var(--blue-hi);margin-top:10px}
+.wd-note{color:var(--muted);font-size:.92rem;max-width:80ch;margin:22px 0 0}
+.wd-mock{margin:0;position:relative;padding:0 0 8px}
+.wd-frame{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(10,23,51,.35);overflow:hidden}
+.wd-dots{display:flex;gap:6px;padding:10px 14px;background:var(--mist);border-bottom:1px solid var(--line)}
+.wd-dots i{width:9px;height:9px;border-radius:50%;background:var(--silver)}
+.wd-page{padding:16px 18px 20px}
+.wd-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.wd-nav b{width:62px;height:10px;border-radius:5px;background:var(--navy);margin-inline-end:auto}
+.wd-nav span{width:34px;height:6px;border-radius:3px;background:var(--silver-2)}
+.wd-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:12px;padding:22px 20px;color:#fff}
+.wd-hero h4{margin:0 0 12px;font-size:1.2rem;letter-spacing:-.02em}
+.wd-hero i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.28);margin-bottom:7px;width:78%}
+.wd-hero i.s{width:52%}
+.wd-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.wd-btns u{text-decoration:none;font-size:.78rem;font-weight:600;padding:7px 12px;border-radius:8px;background:var(--blue-hi);color:#fff}
+.wd-btns u.o{background:transparent;border:1px solid rgba(255,255,255,.4)}
+.wd-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.wd-tiles i{height:54px;border-radius:10px;background:var(--mist);border:1px solid var(--line)}
+.wd-phone{position:absolute;inset-inline-end:-6px;bottom:22px;width:108px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 20px 40px -20px rgba(10,23,51,.45)}
+.wd-pp{background:var(--navy);border-radius:11px;padding:14px 10px;height:150px}
+.wd-pp b{display:block;width:40%;height:7px;border-radius:4px;background:#fff;margin-bottom:12px}
+.wd-pp i{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin-bottom:6px}
+.wd-pp i.s{width:60%}
+.wd-pp u{display:block;margin-top:14px;height:18px;border-radius:6px;background:var(--blue-hi)}
+.wd-mock figcaption{font-size:.8rem;color:var(--muted);margin-top:12px}
+@media (max-width:900px){.wd-top{grid-template-columns:1fr}.wd-ctas{grid-template-columns:1fr}.wd-phone{inset-inline-end:8px}}
+@media (max-width:560px){.wd-act .btn{width:100%}.wd-phone{width:86px}.wd-pp{height:118px}}
