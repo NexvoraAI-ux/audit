@@ -203,7 +203,8 @@ NX.create = function (canvas, o) {
     // camera
     var c = sc.cam; if (!sc.ptr.down) { c.theta += (sc.auto + sc.vel) * dt; sc.vel *= Math.pow(.02, dt); }
     var par = sc.parallax, th = c.theta + sc.ptr.nx * par, ph = clamp(c.phi - sc.ptr.ny * par * .5, .2, 2.9);
-    eye = [c.tx + c.r * Math.sin(ph) * Math.sin(th), c.ty + c.r * Math.cos(ph), c.tz + c.r * Math.sin(ph) * Math.cos(th)];
+    var asp = canvas.clientWidth / Math.max(1, canvas.clientHeight), rr = c.r * (asp < 1 ? Math.min(2.2, .95 / Math.pow(asp, .9)) : 1);
+    eye = [c.tx + rr * Math.sin(ph) * Math.sin(th), c.ty + rr * Math.cos(ph), c.tz + rr * Math.sin(ph) * Math.cos(th)];
     resize(); var w = canvas.width, h = canvas.height; if (!w || !h) return; gl.viewport(0, 0, w, h);
     var view = lookAt(eye, [c.tx, c.ty, c.tz], [0, 1, 0]), pr = persp(c.fov * P / 180, w / h, .1, 200); vp = mul(pr, view);
     if (sc.onFrame) sc.onFrame(sc.time, dt);

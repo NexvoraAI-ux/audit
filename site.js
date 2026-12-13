@@ -185,7 +185,7 @@ function forms(){
     f.addEventListener('submit',function(e){e.preventDefault();submitLead(f)})});
   var c=q('#callForm');
   if(c){var di=q('#callDate');if(di){var m=new Date(Date.now()+864e5);di.min=m.toISOString().slice(0,10)}}
-  var tp=q('#topic');if(tp){var l=['svc.audit.name','svc.plus.name','svc.web.name','svc.bot.name','svc.auto.name','svc.book.name'];
+  var tp=q('#topic');if(tp){var l=['svc.audit.name','svc.plus.name','svc.web.name','t3.home.h','svc.bot.name','svc.auto.name','svc.book.name'];
     var build=function(){var v=tp.value;tp.innerHTML='';l.forEach(function(k){var o=document.createElement('option');o.textContent=t(k);tp.appendChild(o)});if(v)tp.value=v};
     document.addEventListener('nx-lang',build);build()}
 }

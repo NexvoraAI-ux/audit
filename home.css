@@ -71,3 +71,5 @@
 .t3band{background:linear-gradient(120deg,#0A1733,#1b2f6e);color:#fff;padding:38px 0}.t3band-in{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}.t3band h2{margin:0 0 6px;font-size:1.6rem}.t3band p{margin:0;color:#C4CEE2;max-width:60ch}
 .hdr .btn,.hdr .btn-sm{white-space:nowrap}.hero3d h1,.hero3d .lead{text-shadow:0 2px 24px rgba(5,10,30,.65)}
 @media (min-width:901px) and (max-width:1320px){.nav{gap:12px}.nav a{font-size:.88rem}}
+.aud-wrap{grid-template-columns:minmax(0,1fr)}.aud-dark{min-width:0;max-width:100%}
+@media (max-width:480px){.aud-dark{padding:20px 16px}}
