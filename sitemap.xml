@@ -8,4 +8,5 @@
 <url><loc>https://www.nexvoraaistudio.com/booking.html</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://www.nexvoraaistudio.com/privacy.html</loc><changefreq>monthly</changefreq></url>
 <url><loc>https://www.nexvoraaistudio.com/terms.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://www.nexvoraaistudio.com/3d.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Burger Atelier, interactieve burger | Demonstratieproject NEXVORA AI Studio</title><meta name="description" content="Demo: restaurantwebsite met exploderende 3D-burger."><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="d3.css"></head>
+<body data-scene="burger" class="has-cfg">
+<div class="d-banner">Demonstratieproject van NEXVORA AI Studio. Fictief merk, geen klantproject.<a href="3d.html">Terug naar de 3D-websites</a></div>
+<header class="d3-nav"><div class="w"><a class="br" href="#top">BURGER ATELIER</a><nav aria-label="Demo"><a href="#menu">Menu</a><a href="#info">Info</a></nav><span class="demo-tag">Demonstratie</span></div></header>
+<main id="top">
+<section class="pin" data-track style="--h:280vh"><div class="sticky" id="stagewrap">
+<canvas id="stage" role="img" aria-label="Exploderende 3D-burger met ingrediënten (voorbeeldafbeelding)"></canvas><img id="fb" src="poster-burger.jpg" alt="Exploderende 3D-burger met ingrediënten (voorbeeldafbeelding)" hidden>
+<div class="hint">Sleep om te draaien. Scroll om verder te gaan.</div>
+<div class="ui-top"><button id="liteBtn" type="button" data-lite="Lichte versie" data-3d="Toon 3D-versie" data-msg="Lichte versie getoond.">Lichte versie</button><button id="fsBtn" type="button">Volledig scherm</button></div>
+<p id="lite" class="lite" hidden></p>
+<div class="chap" data-a="0" data-b="0.5"><h1>De burger, laag per laag</h1><p>Sleep om te draaien. Scroll en de burger valt uit elkaar.</p></div><div class="chap r" data-a="0.5" data-b="1.01"><h2>Elke laag telt</h2><p>Kies een ingrediënt en bekijk het van dichtbij.</p></div>
+<div class="cfg"><h3>Ingrediënten</h3><div class="row"><span>Uit elkaar halen</span><input type="range" min="0" max="1" step="0.01" value="0.6" data-range="explode" aria-label="Uit elkaar halen"></div><div class="ings"><button type="button" data-hl="bun-top" data-info="Zacht, glanzend en bestrooid met sesam.">Briochebol</button><button type="button" data-hl="sla" data-info="Knapperig en vers, elke dag geplukt (voorbeeldtekst).">Sla</button><button type="button" data-hl="ui" data-info="Dunne ringen voor een frisse bite.">Rode ui</button><button type="button" data-hl="tomaat" data-info="Sappige plakken.">Tomaat</button><button type="button" data-hl="cheese" data-info="Gesmolten over de patty.">Kaas</button><button type="button" data-hl="patty" data-info="Sappig rundvlees, vers gegrild (voorbeeldtekst).">Patty</button><button type="button" data-hl="bun-bottom" data-info="Stevig genoeg voor alles erop.">Onderste bol</button></div><p id="ingInfo">Beweeg over een ingrediënt.</p></div>
+</div></section>
+<section class="blk" id="menu"><div class="w rv"><h2>Het menu</h2><p class="lead">Fictieve gerechten en prijzen, enkel ter illustratie.</p><div class="cards"><div class="card"><h3>Classic</h3><p>Voorbeeldomschrijving.</p></div><div class="card"><h3>Cheese</h3><p>Voorbeeldomschrijving.</p></div><div class="card"><h3>Veggie</h3><p>Voorbeeldomschrijving.</p></div></div></div></section><section class="blk" id="info"><div class="w rv"><h2>Openingsuren</h2><p class="lead">Hier komen uw uren en adres. Dit is een demonstratie.</p><div class="cards"><div class="card"><h3>Openingsuren</h3><p>Voorbeeld: dagelijks 11:30 tot 22:00.</p></div><div class="card"><h3>Adres</h3><p>Voorbeeldstraat 1, 0000 Voorbeeldstad.</p></div><div class="card"><h3>Reserveren</h3><p>Hier komt uw reservatieknop.</p></div></div></div></section>
+</main>
+<footer class="d3f"><div class="w">Demonstratiewebsite van NEXVORA AI Studio. Alle namen, producten en gegevens zijn fictief. De 3D-modellen zijn zelf gemaakt met code, zonder gekochte of externe assets.</div></footer>
+<script src="nx3d.js"></script><script src="d3-scenes.js"></script><script src="d3-page.js"></script></body></html>
