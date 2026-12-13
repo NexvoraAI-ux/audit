@@ -6,7 +6,7 @@ var CFG={
   ordersApi:'',                   // public URL of the order backend (Cloudflare Worker). Empty = online ordering closed, quotation form shown.
   domainLive:false,
   mailLive:true,                  // sales@ tested on 13 Dec 2026: receives and sends
-  formApi:'',                     // Google Apps Script address (ends in /exec). Empty = the visitor's email app opens with the request ready to send.
+  formApi:'https://script.google.com/macros/s/AKfycbx9GoDD1_euOCHNXeVGa8VeZGTcrxOhYImI4sbMFzmxH9ncV-OdiO0UvQkz_P1oIhmsOw/exec',                     // Google Apps Script address (ends in /exec). Empty = the visitor's email app opens with the request ready to send.
   emailNew:'sales@nexvoraaistudio.com',
   siteNew:'https://www.nexvoraaistudio.com',
   stripe:{audit:'https://buy.stripe.com/28E6oG3LD5nHgX0dKIbsc01',plus:'https://buy.stripe.com/3cI14maa13fz4aedKIbsc00',maint:'https://buy.stripe.com/fZu8wOaa1g2l8qu8qobsc05',pk:{starter:'https://buy.stripe.com/7sY28qci95nH5eidKIbsc02',business:'https://buy.stripe.com/eVq7sK5TL17r0Y20XWbsc03',premium:'https://buy.stripe.com/eVq5kC6XP4jD6im9usbsc04'}},      // paste Stripe Payment Link URLs here once live
