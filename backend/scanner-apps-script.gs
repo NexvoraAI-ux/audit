@@ -1,48 +1,81 @@
 /**
- * NEXVORA Website Health Check backend (Google Apps Script web app).
- * Keeps the PageSpeed Insights API key private (Script Properties: PSI_KEY),
- * validates URLs, caches results, rate-limits, and returns a compact result.
- * Deploy: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
- * No API key in this file. Set it in Project Settings > Script Properties.
+ * NEXVORA Website Scanner + Website Optimisation orders (Google Apps Script web app).
+ *
+ * Secrets live ONLY in Project Settings > Script Properties (never in this file):
+ *   PSI_KEY              Google PageSpeed Insights API key (restricted to this API + nexvoraaistudio.com referrer)
+ *   STRIPE_MODE          'test' or 'live'
+ *   STRIPE_KEY_TEST      Stripe restricted key (sandbox), permission: Checkout Sessions = Read
+ *   STRIPE_KEY_LIVE      Stripe restricted key (live),    permission: Checkout Sessions = Read
+ *   PAYLINK_TEST / PAYLINK_LIVE    Payment Link URLs (https://buy.stripe.com/...)
+ *   PLINK_ID_TEST / PLINK_ID_LIVE  Payment Link ids (plink_...)
+ *   SHEET_ID             created automatically on first use (private Google Sheet with scans + orders)
+ *
+ * Payment safety: an order is only created after this script itself retrieves the Checkout Session
+ * from the Stripe API and Stripe reports status=complete, payment_status=paid, amount 19900 EUR and
+ * the expected Payment Link. Browser redirects are never trusted. A 5-minute trigger (pollPayments)
+ * picks up paid sessions of customers who closed the browser before the redirect.
  */
 var CFG = {
-  site: 'https://www.nexvoraaistudio.com/',   // sent as Referer: the key is restricted to this site
-  cacheSec: 3600,                            // same URL + language served from cache for 1 hour
-  perMinute: 20,                             // new scans per minute (all visitors together)
-  perDay: 5000,                              // new scans per day (2 API calls each; free quota is 25,000 calls/day)
+  site: 'https://www.nexvoraaistudio.com/',
+  sales: 'sales@nexvoraaistudio.com',
+  amount: 19900, currency: 'eur',
+  cacheSec: 3600, perMinute: 20, perDay: 5000,
   langs: ['en', 'nl', 'fr', 'ar']
 };
+function prop(k) { return PropertiesService.getScriptProperties().getProperty(k); }
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function L(p) { return CFG.langs.indexOf(p) > -1 ? p : 'nl'; }
 
+/* ================= routing ================= */
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.ping) return out({ ok: true, ping: true });
-  var lang = CFG.langs.indexOf(p.lang) > -1 ? p.lang : 'nl';
-  var n = normalise(p.url);
-  if (n.err) return out({ ok: false, code: n.err });
+  try {
+    if (p.ping) return out({ ok: true, ping: true });
+    if (p.a === 'order') return out(getOrder(p));
+    return out(scan(p));
+  } catch (err) { console.error(err && err.stack || err); return out({ ok: false, code: 'hc.e.gen' }); }
+}
+function doPost(e) {
+  var p = (e && e.parameter) || {};
+  try {
+    if (p.a === 'prep') return out(prep(p));
+    if (p.a === 'onboard') return out(onboard(p));
+    return out({ ok: false, code: 'bad_request' });
+  } catch (err) { console.error(err && err.stack || err); return out({ ok: false, code: 'hc.e.gen' }); }
+}
+
+/* ================= scanner ================= */
+function scan(p) {
+  var lang = L(p.lang), n = normalise(p.url);
+  if (n.err) return { ok: false, code: n.err };
   var cache = CacheService.getScriptCache();
-  var ck = 'r:' + lang + ':' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, n.url));
-  var hit = cache.get(ck);
-  if (hit) { var c = JSON.parse(hit); c.cached = true; return out(c); }
-  if (!allow()) return out({ ok: false, code: 'hc.e.busy' });
-  var key = PropertiesService.getScriptProperties().getProperty('PSI_KEY');
-  if (!key) return out({ ok: false, code: 'hc.e.gen' });
+  var ck = 'r:' + lang + ':' + hash(n.url), hit = cache.get(ck);
+  if (hit) { var c = JSON.parse(hit); c.cached = true; return c; }
+  if (!allow()) return { ok: false, code: 'hc.e.busy' };
+  var key = prop('PSI_KEY');
+  if (!key) return { ok: false, code: 'hc.e.gen' };
   var base = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' + encodeURIComponent(n.url) +
     '&locale=' + lang + '&category=PERFORMANCE&category=SEO&category=ACCESSIBILITY&category=BEST_PRACTICES&key=' + encodeURIComponent(key);
   var req = function (s) { return { url: base + '&strategy=' + s, muteHttpExceptions: true, headers: { Referer: CFG.site } }; };
-  var rs;
-  try { rs = UrlFetchApp.fetchAll([req('mobile'), req('desktop')]); }
-  catch (err) { return out({ ok: false, code: 'hc.e.timeout' }); }
-  var m = parse(rs[0]), d = parse(rs[1]);
-  if (m.err) return out({ ok: false, code: m.err });
-  var r = { ok: true, url: n.url, host: n.host, at: Date.now(), m: m.res, d: d.err ? null : d.res, partial: !!d.err };
+  var m, d;
+  for (var attempt = 0; attempt < 2; attempt++) {           // one automatic retry for Google's occasional transient errors
+    var todo = [];
+    if (!m || (m.err && m.err !== 'hc.e.unreach')) todo.push('mobile');
+    if (!d || (d.err && d.err !== 'hc.e.unreach')) todo.push('desktop');
+    if (!todo.length) break;
+    var rs;
+    try { rs = UrlFetchApp.fetchAll(todo.map(req)); } catch (err) { if (attempt) return { ok: false, code: 'hc.e.timeout' }; continue; }
+    todo.forEach(function (s, i) { var r = parsePsi(rs[i]); if (s === 'mobile') m = r; else d = r; });
+    if (m && !m.err && d && !d.err) break;
+    if (m && m.err === 'hc.e.unreach') break;
+  }
+  if (!m || m.err) return { ok: false, code: (m && m.err) || 'hc.e.gen' };
+  var r = { ok: true, url: n.url, host: n.host, at: Date.now(), m: m.res, d: d && !d.err ? d.res : null, partial: !(d && !d.err) };
   try { r.host = String(m.res.final).replace(/^https?:\/\//, '').split('/')[0] || n.host; } catch (x) {}
   if (!r.partial) { try { cache.put(ck, JSON.stringify(r), CFG.cacheSec); } catch (x) {} }
-  return out(r);
+  return r;
 }
-
-function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-
-/* global rate limits (per minute + per day) */
+function hash(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s)); }
 function allow() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return false;
@@ -55,8 +88,6 @@ function allow() {
     return true;
   } finally { lock.releaseLock(); }
 }
-
-/* secure URL validation: public http(s) domains only */
 var BAD_TLD = /\.(local|localhost|internal|intranet|lan|home|corp|private|test|example|invalid|onion|arpa|localdomain)$/i;
 function normalise(raw) {
   var s = String(raw || '').trim();
@@ -68,7 +99,7 @@ function normalise(raw) {
   var auth = m[2];
   if (auth.indexOf('@') > -1) return { err: 'hc.e.url' };
   var hp = /^([^:]+)(?::(\d+))?$/.exec(auth);
-  if (!hp) return { err: 'hc.e.private' };                          // IPv6 literal or odd syntax
+  if (!hp) return { err: 'hc.e.private' };
   var h = hp[1].toLowerCase().replace(/\.$/, ''), port = hp[2];
   if (port && port !== '80' && port !== '443') return { err: 'hc.e.private' };
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h) || /^\d+$/.test(h) || /^0x/i.test(h)) return { err: 'hc.e.private' };
@@ -81,13 +112,11 @@ function normalise(raw) {
   if (path.charAt(0) !== '/') path = '/' + path;
   return { url: m[1].toLowerCase() + '://' + h + path, host: h };
 }
-
-/* compact the PageSpeed response: only real values from Google */
 var CATS = ['performance', 'seo', 'accessibility', 'best-practices'];
 var SKIP = { manual: 1, informative: 1, notApplicable: 1, error: 1 };
 var METRICS = { 'first-contentful-paint': 'FCP', 'largest-contentful-paint': 'LCP', 'total-blocking-time': 'TBT', 'cumulative-layout-shift': 'CLS', 'speed-index': 'SI', 'interaction-to-next-paint': 'INP', 'server-response-time': 'TTFB' };
 function md(s) { return String(s || '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '').replace(/\s+/g, ' ').trim(); }
-function parse(resp) {
+function parsePsi(resp) {
   var code = resp.getResponseCode(), j = {};
   try { j = JSON.parse(resp.getContentText()); } catch (x) {}
   if (code !== 200 || !j.lighthouseResult) {
@@ -128,8 +157,200 @@ function parse(resp) {
   return { res: o };
 }
 
-/* Run once from the editor to check the key and quota (writes to the execution log only). */
+/* ================= storage (private Google Sheet) ================= */
+var SCAN_COLS = ['ref', 'created', 'url', 'lang', 'summary'];
+var ORDER_COLS = ['order_no', 'created', 'mode', 'payment_status', 'session_id', 'payment_intent', 'amount_eur', 'stripe_email', 'stripe_name', 'stripe_phone',
+  'scan_ref', 'scanned_url', 'scan_summary', 'lang', 'token', 'emails_sent', 'onboarded', 'full_name', 'company', 'email', 'phone', 'website', 'info'];
+function book() {
+  var id = prop('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (x) {} }
+  var ss = SpreadsheetApp.create('NEXVORA – Website optimisation orders (private)');
+  var s1 = ss.getSheets()[0]; s1.setName('Orders'); s1.appendRow(ORDER_COLS); s1.setFrozenRows(1);
+  var s2 = ss.insertSheet('Scans'); s2.appendRow(SCAN_COLS); s2.setFrozenRows(1);
+  PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+function sheet(name) { return book().getSheetByName(name); }
+function findRow(sh, col, value) {
+  if (!value) return 0;
+  var idx = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].indexOf(col) + 1;
+  var f = sh.getRange(2, idx, Math.max(sh.getLastRow() - 1, 1), 1).createTextFinder(String(value)).matchEntireCell(true).findNext();
+  return f ? f.getRow() : 0;
+}
+function rowObj(sh, r, cols) { var v = sh.getRange(r, 1, 1, cols.length).getValues()[0], o = {}; cols.forEach(function (c, i) { o[c] = v[i]; }); return o; }
+function setCells(sh, r, cols, obj) { Object.keys(obj).forEach(function (k) { var i = cols.indexOf(k); if (i > -1) sh.getRange(r, i + 1).setValue(obj[k]); }); }
+function rnd(n) { var s = ''; while (s.length < n) s += Utilities.getUuid().replace(/-/g, ''); return s.slice(0, n); }
+function clip(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n); }
+function safeCell(v) { v = String(v || ''); return /^[=+\-@]/.test(v) ? "'" + v : v; }  // no spreadsheet formula injection
+
+/* ================= checkout preparation ================= */
+function mode() { return prop('STRIPE_MODE') === 'live' ? 'live' : 'test'; }
+function prep(p) {
+  var n = normalise(p.url); if (n.err) return { ok: false, code: n.err };
+  var pay = prop(mode() === 'live' ? 'PAYLINK_LIVE' : 'PAYLINK_TEST');
+  if (!pay) return { ok: false, code: 'pay_unavailable' };
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(10000)) return { ok: false, code: 'hc.e.busy' };
+  try {
+    var c = CacheService.getScriptCache(), mk = 'p:' + Math.floor(Date.now() / 60000), mn = +(c.get(mk) || 0);
+    if (mn > 30) return { ok: false, code: 'hc.e.busy' }; c.put(mk, String(mn + 1), 120);
+    var ref = 'scan_' + rnd(20), lang = L(p.lang);
+    var summary = clip(p.summary, 6000);
+    sheet('Scans').appendRow([ref, new Date(), n.url, lang, safeCell(summary)]);
+  } finally { lock.releaseLock(); }
+  var q = 'client_reference_id=' + ref + (p.email && /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(p.email) ? '&prefilled_email=' + encodeURIComponent(p.email) : '');
+  return { ok: true, ref: ref, pay: pay + (pay.indexOf('?') > -1 ? '&' : '?') + q, mode: mode() };
+}
+
+/* ================= Stripe verification ================= */
+function stripeGet(path, m) {
+  var key = prop(m === 'live' ? 'STRIPE_KEY_LIVE' : 'STRIPE_KEY_TEST');
+  if (!key) throw new Error('Stripe key missing for ' + m);
+  var r = UrlFetchApp.fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+  var j = {}; try { j = JSON.parse(r.getContentText()); } catch (x) {}
+  if (r.getResponseCode() !== 200) { console.warn('Stripe ' + r.getResponseCode() + ' ' + JSON.stringify(j.error || {}).slice(0, 300)); return null; }
+  return j;
+}
+function isPaid(s, m) {
+  return !!s && s.object === 'checkout.session' && s.status === 'complete' && s.payment_status === 'paid' &&
+    s.amount_total === CFG.amount && String(s.currency).toLowerCase() === CFG.currency &&
+    s.payment_link === prop(m === 'live' ? 'PLINK_ID_LIVE' : 'PLINK_ID_TEST') && s.livemode === (m === 'live');
+}
+/* create the order once (idempotent by session id); only for sessions Stripe reports as paid */
+function upsertOrder(s, m) {
+  var sh = sheet('Orders'), lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) throw new Error('lock');
+  var r, o, isNew = false, send = false;
+  try {
+    r = findRow(sh, 'session_id', s.id);
+    if (!r) {
+      var no; do { no = 'NXV-' + Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyMMdd') + '-' + rnd(5).toUpperCase(); } while (findRow(sh, 'order_no', no));
+      var scanRow = findRow(sheet('Scans'), 'ref', s.client_reference_id), scan = scanRow ? rowObj(sheet('Scans'), scanRow, SCAN_COLS) : {};
+      var cd = s.customer_details || {};
+      sh.appendRow([no, new Date(), m, 'paid', s.id, s.payment_intent || '', s.amount_total / 100, safeCell(cd.email || ''), safeCell(cd.name || ''), safeCell(cd.phone || ''),
+        s.client_reference_id || '', scan.url || '', safeCell(scan.summary || ''), scan.lang || 'nl', rnd(40), '', '', '', '', '', '', '', '']);
+      r = sh.getLastRow(); isNew = true;
+    }
+    o = rowObj(sh, r, ORDER_COLS);
+    if (!o.emails_sent) { send = true; setCells(sh, r, ORDER_COLS, { emails_sent: 'sending' }); }
+  } finally { lock.releaseLock(); }
+  if (send) {
+    try { mailNewOrder(o); setCells(sh, r, ORDER_COLS, { emails_sent: 'yes' }); }
+    catch (err) { console.error('mail ' + err); setCells(sh, r, ORDER_COLS, { emails_sent: '' }); }
+  }
+  return o;
+}
+function publicOrder(o) {
+  return { ok: true, order: o.order_no, token: o.token, mode: o.mode, email: o.email || o.stripe_email, name: o.full_name || o.stripe_name,
+    phone: o.phone || o.stripe_phone, company: o.company, website: o.website || o.scanned_url, info: o.info, onboarded: !!o.onboarded, lang: o.lang };
+}
+function getOrder(p) {
+  if (p.session_id) {
+    var id = String(p.session_id);
+    var mm = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/.exec(id); if (!mm) return { ok: false, code: 'bad_session' };
+    var m = mm[1], s = stripeGet('checkout/sessions/' + encodeURIComponent(id), m);
+    if (!isPaid(s, m)) return { ok: false, code: s ? 'unpaid' : 'not_found' };
+    return publicOrder(upsertOrder(s, m));
+  }
+  if (p.o && p.t) {
+    var sh = sheet('Orders'), r = findRow(sh, 'order_no', clip(p.o, 40));
+    if (!r) return { ok: false, code: 'not_found' };
+    var o = rowObj(sh, r, ORDER_COLS);
+    if (!o.token || o.token !== String(p.t) || o.payment_status !== 'paid') return { ok: false, code: 'not_found' };
+    return publicOrder(o);
+  }
+  return { ok: false, code: 'bad_request' };
+}
+
+/* ================= onboarding ================= */
+function onboard(p) {
+  var sh = sheet('Orders'), r = findRow(sh, 'order_no', clip(p.o, 40));
+  if (!r) return { ok: false, code: 'not_found' };
+  var o = rowObj(sh, r, ORDER_COLS);
+  if (!o.token || o.token !== String(p.t) || o.payment_status !== 'paid') return { ok: false, code: 'not_found' };
+  var email = clip(p.email, 160), web = normalise(p.website);
+  if (!clip(p.full_name, 2) || !clip(p.company, 2) || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email) || web.err) return { ok: false, code: 'invalid' };
+  var upd = { onboarded: new Date(), full_name: safeCell(clip(p.full_name, 120)), company: safeCell(clip(p.company, 160)), email: safeCell(email),
+    phone: safeCell(clip(p.phone, 40)), website: web.url, info: safeCell(clip(p.info, 3000)), lang: L(p.lang || o.lang) };
+  var first = !o.onboarded;
+  setCells(sh, r, ORDER_COLS, upd);
+  o = rowObj(sh, r, ORDER_COLS);
+  mailOnboarded(o, first);
+  return publicOrder(o);
+}
+
+/* ================= 5-minute safety net: paid sessions of customers who closed the browser ================= */
+function pollPayments() {
+  ['test', 'live'].forEach(function (m) {
+    if (!prop(m === 'live' ? 'STRIPE_KEY_LIVE' : 'STRIPE_KEY_TEST') || !prop(m === 'live' ? 'PLINK_ID_LIVE' : 'PLINK_ID_TEST')) return;
+    var since = Math.floor(Date.now() / 1000) - 3 * 86400;
+    var list = stripeGet('checkout/sessions?limit=50&status=complete&created[gte]=' + since + '&payment_link=' + encodeURIComponent(prop(m === 'live' ? 'PLINK_ID_LIVE' : 'PLINK_ID_TEST')), m);
+    ((list && list.data) || []).forEach(function (s) { if (isPaid(s, m)) { try { upsertOrder(s, m); } catch (err) { console.error(err); } } });
+  });
+}
+function installTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'pollPayments') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('pollPayments').timeBased().everyMinutes(5).create();
+}
+
+/* ================= emails ================= */
+var T = {
+  subj: { en: 'Order confirmed', nl: 'Bestelling bevestigd', fr: 'Commande confirmée', ar: 'تم تأكيد الطلب' },
+  hi: { en: 'Thank you for your order!', nl: 'Bedankt voor je bestelling!', fr: 'Merci pour votre commande !', ar: 'شكراً لطلبك!' },
+  paid: { en: 'We received your payment of €199 (incl. VAT) for the NEXVORA Website Optimisation. Stripe sends your payment receipt separately.',
+    nl: 'We ontvingen je betaling van €199 (incl. btw) voor de NEXVORA Website-optimalisatie. Stripe stuurt je betalingsbewijs apart.',
+    fr: 'Nous avons reçu votre paiement de 199 € (TVA comprise) pour l’optimisation de site NEXVORA. Stripe vous envoie le reçu séparément.',
+    ar: 'استلمنا دفعتك البالغة 199 يورو (شاملة الضريبة) لخدمة تحسين الموقع من NEXVORA. سترسل Stripe إيصال الدفع بشكل منفصل.' },
+  next: { en: 'Next step: complete your onboarding so we can start. It takes 2 minutes:', nl: 'Volgende stap: vul je onboarding in zodat we kunnen starten. Het duurt 2 minuten:',
+    fr: 'Étape suivante : complétez votre onboarding pour que nous puissions commencer (2 minutes) :', ar: 'الخطوة التالية: أكمل بياناتك لنبدأ العمل. يستغرق ذلك دقيقتين:' },
+  btn: { en: 'Complete onboarding', nl: 'Onboarding invullen', fr: 'Compléter l’onboarding', ar: 'أكمل البيانات' },
+  keep: { en: 'Keep this email: the link stays valid, so you can finish later.', nl: 'Bewaar deze e-mail: de link blijft geldig, zodat je later kunt verdergaan.',
+    fr: 'Conservez cet e-mail : le lien reste valable pour terminer plus tard.', ar: 'احتفظ بهذه الرسالة: يبقى الرابط صالحاً لإكمال البيانات لاحقاً.' },
+  incl: { en: 'Included: speed optimisation, mobile performance improvements, technical fixes within the agreed scope, and a before-and-after performance report. Major redesigns and new development are not included.',
+    nl: 'Inbegrepen: snelheidsoptimalisatie, betere prestaties op mobiel, technische verbeteringen binnen de afgesproken scope en een prestatierapport voor en na. Grote herontwerpen en nieuwe ontwikkeling zijn niet inbegrepen.',
+    fr: 'Inclus : optimisation de la vitesse, meilleures performances mobiles, corrections techniques dans le périmètre convenu et rapport avant/après. Les refontes majeures et nouveaux développements ne sont pas inclus.',
+    ar: 'يشمل: تحسين السرعة، تحسين الأداء على الهاتف، إصلاحات تقنية ضمن النطاق المتفق عليه، وتقرير أداء قبل وبعد. لا يشمل إعادة التصميم الكبيرة أو التطوير الجديد.' },
+  q: { en: 'Questions? Just reply to this email.', nl: 'Vragen? Beantwoord gewoon deze e-mail.', fr: 'Des questions ? Répondez simplement à cet e-mail.', ar: 'لديك أسئلة؟ رد على هذه الرسالة.' },
+  ob: { en: 'We received your details', nl: 'We hebben je gegevens ontvangen', fr: 'Nous avons reçu vos informations', ar: 'استلمنا بياناتك' },
+  obp: { en: 'Thanks! Our specialist will review your website and contact you to confirm the scope and timing before we start.', nl: 'Bedankt! Onze specialist bekijkt je website en neemt contact met je op om scope en timing te bevestigen voordat we starten.',
+    fr: 'Merci ! Notre spécialiste examine votre site et vous contacte pour confirmer le périmètre et le calendrier avant de commencer.', ar: 'شكراً! سيراجع مختصنا موقعك ويتواصل معك لتأكيد النطاق والتوقيت قبل البدء.' }
+};
+function tr(k, l) { return (T[k] && (T[k][l] || T[k].en)) || k; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function link(o) { return CFG.site + 'onboarding.html?o=' + encodeURIComponent(o.order_no) + '&t=' + o.token + '&lang=' + (o.lang || 'nl'); }
+function shell(l, inner) {
+  return '<div style="background:#F5F7FA;padding:24px 12px;font-family:Segoe UI,Arial,sans-serif;color:#14213D" dir="' + (l === 'ar' ? 'rtl' : 'ltr') + '">' +
+    '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E1E6EE">' +
+    '<div style="background:linear-gradient(135deg,#0A1733,#1F4FD8);padding:22px 26px;color:#fff;font-weight:700;font-size:18px">NEXVORA <span style="font-weight:400;color:#C9D1DD">AI Studio</span></div>' +
+    '<div style="padding:26px;font-size:15px;line-height:1.6">' + inner + '</div>' +
+    '<div style="padding:14px 26px;background:#F5F7FA;color:#5A6781;font-size:12px">NEXVORA AI Studio · Hallak bv · BE1038952251 · Brusselsestraat 122, 9200 Dendermonde · ' + CFG.sales + '</div></div></div>';
+}
+function mailNewOrder(o) {
+  var l = o.lang || 'nl', test = o.mode !== 'live' ? '[TEST] ' : '', to = o.stripe_email;
+  if (to) {
+    MailApp.sendEmail({ to: to, replyTo: CFG.sales, name: 'NEXVORA AI Studio', subject: test + tr('subj', l) + ' ' + o.order_no + ' – Website optimisation',
+      htmlBody: shell(l, '<h2 style="margin:0 0 10px">' + tr('hi', l) + '</h2><p><b>' + o.order_no + '</b></p><p>' + tr('paid', l) + '</p><p>' + tr('next', l) + '</p>' +
+        '<p><a href="' + link(o) + '" style="display:inline-block;background:#1F4FD8;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">' + tr('btn', l) + '</a></p>' +
+        '<p style="color:#5A6781;font-size:13px">' + tr('keep', l) + '</p><p style="font-size:13px;color:#5A6781">' + tr('incl', l) + '</p><p>' + tr('q', l) + '</p>') });
+  }
+  MailApp.sendEmail({ to: CFG.sales, name: 'NEXVORA Scanner', replyTo: to || CFG.sales, subject: test + 'NEW PAID ORDER ' + o.order_no + ' – €' + o.amount_eur + ' – ' + (o.scanned_url || 'website optimisation'),
+    body: 'New paid order (verified with the Stripe API).\n\nOrder: ' + o.order_no + '\nMode: ' + o.mode + '\nAmount: EUR ' + o.amount_eur + '\nStripe session: ' + o.session_id +
+      '\nPayment intent: ' + o.payment_intent + '\nCustomer (Stripe): ' + o.stripe_name + ' <' + o.stripe_email + '> ' + o.stripe_phone + '\nScanned website: ' + o.scanned_url +
+      '\nLanguage: ' + o.lang + '\nOnboarding link (customer): ' + link(o) + '\n\nScan results at purchase:\n' + o.scan_summary + '\n\nOrders sheet: https://docs.google.com/spreadsheets/d/' + prop('SHEET_ID') });
+}
+function mailOnboarded(o, first) {
+  var l = o.lang || 'nl', test = o.mode !== 'live' ? '[TEST] ' : '';
+  MailApp.sendEmail({ to: CFG.sales, name: 'NEXVORA Scanner', replyTo: o.email || CFG.sales, subject: test + (first ? 'ONBOARDING COMPLETED ' : 'ONBOARDING UPDATED ') + o.order_no + ' – ' + o.company,
+    body: 'Order: ' + o.order_no + ' (' + o.mode + ', paid EUR ' + o.amount_eur + ')\nFull name: ' + o.full_name + '\nCompany: ' + o.company + '\nEmail: ' + o.email +
+      '\nPhone: ' + (o.phone || '-') + '\nWebsite: ' + o.website + '\nRequests:\n' + (o.info || '-') + '\n\nScan results at purchase:\n' + o.scan_summary });
+  if (first && o.email) {
+    MailApp.sendEmail({ to: o.email, replyTo: CFG.sales, name: 'NEXVORA AI Studio', subject: test + tr('ob', l) + ' – ' + o.order_no,
+      htmlBody: shell(l, '<h2 style="margin:0 0 10px">' + tr('ob', l) + '</h2><p><b>' + o.order_no + '</b> · ' + esc(o.website) + '</p><p>' + tr('obp', l) + '</p><p>' + tr('q', l) + '</p>') });
+  }
+}
+
+/* ================= manual checks from the editor ================= */
 function selfTest() {
-  var r = JSON.parse(doGet({ parameter: { url: 'https://www.nexvoraaistudio.com/', lang: 'nl' } }).getContent());
+  var r = scan({ url: 'https://www.nexvoraaistudio.com/', lang: 'nl' });
   console.log(r.ok ? 'OK mobile perf ' + r.m.scores.performance + ', desktop perf ' + (r.d && r.d.scores.performance) : 'ERROR ' + r.code);
+  console.log('Sheet: https://docs.google.com/spreadsheets/d/' + book().getId() + ' · mode ' + mode() + ' · mail quota left ' + MailApp.getRemainingDailyQuota());
 }
