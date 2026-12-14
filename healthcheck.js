@@ -1,11 +1,11 @@
 /* NEXVORA Website Health Check: real analysis via Google PageSpeed Insights API v5.
    No invented scores: everything shown comes from the API response.
-   Owner setting: HC.psiKey = a free Google API key restricted to https://www.nexvoraaistudio.com/* (optional; without it Google's shared keyless quota is used). */
+   The API key is NOT in this file: requests go to our Google Apps Script backend (backend/scanner-apps-script.gs),
+   which keeps the key in its private Script Properties, validates URLs, caches and rate-limits. */
 (function(){
 'use strict';
 var HC={
-  psiKey:'',                       // optional free PageSpeed Insights API key (restrict it by HTTP referrer in Google Cloud)
-  api:'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
+  api:'',                          // Apps Script web app URL (ends in /exec)
   cacheMs:60*60*1000,              // reuse a result for the same URL for 1 hour
   maxPerHour:6,                    // scans per browser per hour (cached results do not count)
   minGapMs:15000,                  // minimum time between two new scans
@@ -55,45 +55,14 @@ function cset(u,r){try{store(ckey(u),JSON.stringify(r))}catch(e){/* quota: ignor
 
 /* ---------- PageSpeed Insights ---------- */
 var ctrl=null;
-function psi(url,strategy,signal){
-  var p=['url='+encodeURIComponent(url),'strategy='+strategy,'locale='+lang()];
-  ['performance','seo','accessibility','best-practices'].forEach(function(c){p.push('category='+c.toUpperCase().replace('-','_'))});
-  if(HC.psiKey)p.push('key='+encodeURIComponent(HC.psiKey));
-  return fetch(HC.api+'?'+p.join('&'),{signal:signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'}).then(function(r){
+function scan(url,signal){
+  return fetch(HC.api+'?url='+encodeURIComponent(url)+'&lang='+lang(),{signal:signal,credentials:'omit'}).then(function(r){
     return r.json().catch(function(){return{}}).then(function(j){
-      if(r.ok&&j.lighthouseResult)return j;
-      var m=(j.error&&j.error.message)||'',e=new Error(m);
-      e.code=r.status===429||/quota|rate/i.test(m)?'hc.e.busy':/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|NO_FCP|NOT_HTML|unable to (resolve|reach|load)|status code|ERRORED_/i.test(m)?'hc.e.unreach':'hc.e.gen';
-      throw e});
+      if(j&&j.ok&&j.m)return j;
+      var e=new Error('scan');e.code=(j&&j.code)||(r.status===429?'hc.e.busy':'hc.e.gen');throw e});
   });
 }
 var CATS=['performance','seo','accessibility','best-practices'];
-var SKIP={'manual':1,'informative':1,'notApplicable':1,'error':1};
-var METRICS={'first-contentful-paint':'FCP','largest-contentful-paint':'LCP','total-blocking-time':'TBT','cumulative-layout-shift':'CLS','speed-index':'SI','interaction-to-next-paint':'INP','server-response-time':'TTFB'};
-function slim(j){
-  var lr=j.lighthouseResult,a=lr.audits,o={scores:{},lab:{},issues:[],field:null};
-  CATS.forEach(function(c){var x=lr.categories[c];if(x&&x.score!=null)o.scores[c]=Math.round(x.score*100)});
-  Object.keys(METRICS).forEach(function(id){var x=a[id];if(x&&x.numericValue!=null)o.lab[METRICS[id]]={v:x.numericValue,d:x.displayValue||'',s:x.score}});
-  var seen={};
-  CATS.forEach(function(c){var x=lr.categories[c];if(!x)return;
-    x.auditRefs.forEach(function(ref){
-      var au=a[ref.id];if(!au||seen[ref.id]||SKIP[au.scoreDisplayMode]||au.score==null||au.score>=0.9)return;
-      if(ref.group==='hidden'||(c==='performance'&&ref.group==='metrics'))return;                       // metrics are shown separately
-      if(c==='performance'&&!ref.weight&&!au.details&&!au.metricSavings)return;
-      seen[ref.id]=1;
-      var ms=(au.details&&au.details.overallSavingsMs)||0,bytes=(au.details&&au.details.overallSavingsBytes)||0;
-      if(au.metricSavings){for(var k in au.metricSavings){if((k==='LCP'||k==='FCP')&&au.metricSavings[k]>ms)ms=au.metricSavings[k]}}
-      o.issues.push({id:ref.id,c:c,title:md(au.title),desc:md(String(au.description||'').replace(/\s*\[[^\]]*\]\([^)]*\)\.?\s*$/,'')).slice(0,400),score:au.score,w:ref.weight||0,ms:Math.round(ms),kb:Math.round(bytes/1024),dv:au.displayValue||''});
-    })});
-  o.issues.sort(function(x,y){var px=x.c==='performance'?0:1,py=y.c==='performance'?0:1;
-    if(px!==py)return px-py;if(px===0&&(y.ms||x.ms))return y.ms-x.ms;return (x.score-y.score)||(y.w-x.w)});
-  function fld(le,origin){if(!le||!le.metrics)return null;var m=le.metrics,r={origin:origin,overall:le.overall_category||'',m:{}};
-    [['LCP','LARGEST_CONTENTFUL_PAINT_MS'],['INP','INTERACTION_TO_NEXT_PAINT'],['CLS','CUMULATIVE_LAYOUT_SHIFT_SCORE'],['FCP','FIRST_CONTENTFUL_PAINT_MS'],['TTFB','EXPERIMENTAL_TIME_TO_FIRST_BYTE']].forEach(function(p){var x=m[p[1]];if(x&&x.percentile!=null)r.m[p[0]]={v:x.percentile,cat:x.category}});
-    return Object.keys(r.m).length?r:null}
-  o.field=fld(j.loadingExperience&&j.loadingExperience.id?j.loadingExperience:null,false)||fld(j.originLoadingExperience,true);
-  o.final=lr.finalDisplayedUrl||lr.finalUrl||j.id;
-  return o;
-}
 
 /* ---------- UI ---------- */
 var form=$('hcForm'),inp=$('hcUrl'),err=$('hcErr'),load=$('hcLoad'),res=$('hcRes'),btn=form.querySelector('button[type=submit]');
@@ -200,13 +169,10 @@ function run(e){
   count();res.hidden=true;loading(true);
   ctrl=window.AbortController?new AbortController():null;var sig=ctrl&&ctrl.signal;
   var to=setTimeout(function(){if(ctrl)ctrl.abort('timeout')},HC.timeoutMs);
-  var pm=psi(n.url,'mobile',sig),pd=psi(n.url,'desktop',sig).then(function(x){return x},function(er){return{_err:er}});
-  pm.then(function(jm){return pd.then(function(jd){
-      var r={url:n.url,host:n.host,at:Date.now(),m:slim(jm),d:jd._err?null:slim(jd),partial:!!jd._err};
-      try{r.host=new URL(r.m.final).hostname}catch(x){}
-      if(!r.partial)cset(n.url,r);
+  scan(n.url,sig).then(function(r){
+      r.cached=false;if(!r.partial)cset(n.url,r);
       loading(false);render(r);res.scrollIntoView({behavior:'smooth',block:'start'});
-    })}).catch(function(er){
+    }).catch(function(er){
       loading(false);
       if(er&&er.name==='AbortError'){if(ctrl&&ctrl._user)return;showErr('hc.e.timeout');return}
       showErr(er&&er.code?er.code:'hc.e.gen');
@@ -259,5 +225,5 @@ lf.addEventListener('submit',function(e){
     .then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error('x');lf.hidden=true;ok.textContent=t('hc.f.ok');ok.hidden=false;lf.reset()})
     .catch(mail).then(function(){b.disabled=false;b.textContent=old});
 });
-window.NX_HC={normalise:normalise,slim:slim,cfg:HC};   // exposed for testing
+window.NX_HC={normalise:normalise,cfg:HC};   // exposed for testing
 })();
