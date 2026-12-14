@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 var HC={
-  api:'',                          // Apps Script web app URL (ends in /exec)
+  api:'https://script.google.com/macros/s/AKfycbwIZ9lt1UHsLrWfYrjowSuYyLMYo7G-PpmcYCh1z3zRuy742glnjpMiRSWHuP7x74K2/exec', // Apps Script backend (key stays there)
   cacheMs:60*60*1000,              // reuse a result for the same URL for 1 hour
   maxPerHour:6,                    // scans per browser per hour (cached results do not count)
   minGapMs:15000,                  // minimum time between two new scans
