@@ -83,7 +83,7 @@ function slim(j){
       seen[ref.id]=1;
       var ms=(au.details&&au.details.overallSavingsMs)||0,bytes=(au.details&&au.details.overallSavingsBytes)||0;
       if(au.metricSavings){for(var k in au.metricSavings){if((k==='LCP'||k==='FCP')&&au.metricSavings[k]>ms)ms=au.metricSavings[k]}}
-      o.issues.push({id:ref.id,c:c,title:md(au.title),desc:md(au.description).replace(/\s*Learn more.*$|\s*Meer informatie.*$/i,''),score:au.score,w:ref.weight||0,ms:Math.round(ms),kb:Math.round(bytes/1024),dv:au.displayValue||''});
+      o.issues.push({id:ref.id,c:c,title:md(au.title),desc:md(String(au.description||'').replace(/\s*\[[^\]]*\]\([^)]*\)\.?\s*$/,'')).slice(0,400),score:au.score,w:ref.weight||0,ms:Math.round(ms),kb:Math.round(bytes/1024),dv:au.displayValue||''});
     })});
   o.issues.sort(function(x,y){var px=x.c==='performance'?0:1,py=y.c==='performance'?0:1;
     if(px!==py)return px-py;if(px===0&&(y.ms||x.ms))return y.ms-x.ms;return (x.score-y.score)||(y.w-x.w)});
@@ -132,13 +132,18 @@ function render(r){
   var when=new Date(r.at).toLocaleString(lang()==='ar'?'ar':lang()+'-BE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   h+='<div class="hc-rhead"><div><span>'+esc(t('hc.r.for'))+'</span><b>'+esc(r.host)+'</b><small>'+esc(t('hc.r.at'))+' '+esc(when)+(r.cached?' '+esc(t('hc.r.cached')):'')+' · Google PageSpeed Insights</small></div><button type="button" class="btn btn-ghost-d btn-sm" id="hcAgain">'+esc(t('hc.r.again'))+'</button></div>';
   if(r.partial)h+='<p class="hc-warn">'+esc(t('hc.e.part'))+'</p>';
-  [['m','hc.mobile'],['d','hc.desktop']].forEach(function(p){var x=r[p[0]];if(!x)return;
-    h+='<div class="hc-dev"><h3>'+esc(t(p[1]))+'</h3><div class="hc-rings">'+CATS.map(function(c){return x.scores[c]==null?'':ring(x.scores[c],t('hc.c.'+c))}).join('')+'</div></div>'});
-  h+='<p class="hc-legend"><i class="good"></i><i class="mid"></i><i class="bad"></i>'+esc(t('hc.legend'))+'</p>';
-  /* load time + core web vitals */
-  h+='<div class="hc-grid2">';
+  var bad=hasProblems(r);
+  if(bad)h+='<div class="hc-alert"><div><b>'+esc(t('hc.o.h'))+'</b><span>'+esc(t('hc.o.price'))+'</span></div><button type="button" class="btn btn-light hc-fix">'+esc(t('hc.o.cta'))+' →</button></div>';
+  else h+='<div class="hc-alert ok"><div><b>✓ '+esc(t('hc.ok.h'))+'</b></div></div>';
+  /* performance + load time */
   var lcp=m.lab.LCP;
-  if(lcp)h+='<div class="hc-card hc-load-t '+labCat('LCP',lcp)+'"><span>'+esc(t('hc.load'))+'</span><b>'+esc(fmt('LCP',lcp.v))+'</b><small>'+esc(t('hc.load.d'))+'</small></div>';
+  h+='<div class="hc-top"><div class="hc-card hc-big">'+ring(m.scores.performance,t('hc.mperf'))+'</div>'+
+     '<div class="hc-card hc-big">'+(d&&d.scores.performance!=null?ring(d.scores.performance,t('hc.dperf')):'<p class="hc-sub">'+esc(t('hc.e.part'))+'</p>')+'</div>'+
+     (lcp?'<div class="hc-card hc-load-t '+labCat('LCP',lcp)+'"><span>'+esc(t('hc.load'))+'</span><b>'+esc(fmt('LCP',lcp.v))+'</b><small>'+esc(t('hc.load.d'))+'</small></div>':'')+'</div>';
+  h+='<div class="hc-card hc-q"><div class="hc-q-h"><h3>'+esc(t('hc.quality'))+'</h3><small>'+esc(t('hc.quality.d'))+'</small></div><div class="hc-rings three">'+
+     ['seo','accessibility','best-practices'].map(function(c){return m.scores[c]==null?'':ring(m.scores[c],t('hc.c.'+c))}).join('')+'</div></div>';
+  h+='<p class="hc-legend"><i class="good"></i><i class="mid"></i><i class="bad"></i>'+esc(t('hc.legend'))+'</p>';
+  /* core web vitals */
   h+='<div class="hc-card hc-cwv"><div class="hc-cwv-h"><b>'+esc(t('hc.cwv'))+'</b>';
   var rows=[];
   if(m.field){var ok=m.field.overall==='FAST';
@@ -148,20 +153,25 @@ function render(r){
     h+='</div><small>'+esc(t('hc.cwv.lab'))+'</small>';
     ['LCP','TBT','CLS','FCP'].forEach(function(k){var x=m.lab[k];if(x)rows.push([k,k==='CLS'?x.v.toFixed(2):fmt(k,x.v),labCat(k,x)])});
   }
-  h+='<ul>'+rows.map(function(x){return '<li class="'+x[2]+'"><span>'+esc(t('hc.m.'+x[0]))+' <i>'+x[0]+'</i></span><b>'+esc(x[1])+'</b></li>'}).join('')+'</ul></div></div>';
-  /* findings */
+  h+='<ul>'+rows.map(function(x){return '<li class="'+x[2]+'"><span>'+esc(t('hc.m.'+x[0]))+' <i>'+x[0]+'</i></span><b>'+esc(x[1])+'</b></li>'}).join('')+'</ul></div>';
+  /* detected problems + recommended improvements */
   var iss=m.issues;
-  h+='<div class="hc-card hc-iss"><h3>'+esc(t('hc.issues'))+'</h3><p class="hc-sub">'+esc(t('hc.issues.sub'))+'</p>';
+  function sav(i){return (i.ms>=100||i.kb>=20)?'<small>'+esc(t('hc.save'))+': '+[i.ms>=100?'≈ '+fmt('X',i.ms):'',i.kb>=20?'≈ '+i.kb+' KB':''].filter(Boolean).join(' · ')+'</small>':''}
+  h+='<div class="hc-grid2 hc-pr"><div class="hc-card hc-iss"><h3>'+esc(t('hc.probs'))+'</h3><p class="hc-sub">'+esc(t('hc.issues.sub'))+'</p>';
   if(!iss.length)h+='<p class="hc-none">'+esc(t('hc.none'))+'</p>';
-  else h+='<ol>'+iss.map(function(i,n){return '<li class="'+(i.score<0.5?'bad':'mid')+(n>=6?' more':'')+'"><div><b>'+esc(i.title)+'</b><span class="tag">'+esc(t('hc.c.'+i.c))+'</span></div><p>'+esc(explain(i))+'</p>'+(i.ms>=100||i.kb>=20?'<small>'+esc(t('hc.save'))+': '+[i.ms>=100?'≈ '+fmt('X',i.ms):'',i.kb>=20?'≈ '+i.kb+' KB':''].filter(Boolean).join(' · ')+'</small>':'')+'</li>'}).join('')+'</ol>'+
+  else h+='<ol>'+iss.map(function(i,n){return '<li class="'+(i.score<0.5?'bad':'mid')+(n>=6?' more':'')+'"><div><b>'+esc(i.title)+'</b><span class="tag">'+esc(t('hc.c.'+i.c))+'</span></div><p>'+esc(explain(i))+'</p></li>'}).join('')+'</ol>'+
     (iss.length>6?'<button type="button" class="hc-more" id="hcMore" aria-expanded="false">'+esc(t('hc.issues.more'))+' ('+iss.length+')</button>':'');
-  h+='</div>';
+  h+='</div><div class="hc-card hc-recs"><h3>'+esc(t('hc.recs'))+'</h3><p class="hc-sub">'+esc(t('hc.recs.sub'))+'</p>';
+  var recs=iss.filter(function(i){return i.desc}).slice(0,6);
+  if(!recs.length)h+='<p class="hc-none">'+esc(t('hc.none'))+'</p>';
+  else h+='<ul>'+recs.map(function(i){return '<li><b>'+esc(i.title)+'</b><p>'+esc(i.desc)+'</p>'+sav(i)+'</li>'}).join('')+'</ul>';
+  h+='</div></div>';
   /* offer or honest positive result */
-  if(hasProblems(r)){
+  if(bad){
     var top=iss.slice(0,3).map(function(i){return '<li>'+esc(i.title)+'</li>'}).join('');
-    h+='<div class="hc-offer"><div class="hc-offer-in"><h3>'+esc(t('hc.o.h'))+'</h3><p>'+esc(t('hc.o.p'))+'</p>'+
+    h+='<div class="hc-offer" id="hcOffer"><div class="hc-offer-in"><h3>'+esc(t('hc.o.h'))+'</h3><p class="hc-price">'+esc(t('hc.o.price'))+'</p><p>'+esc(t('hc.o.p'))+'</p>'+
       (top?'<div class="hc-found"><b>'+esc(t('hc.o.found'))+'</b><ul>'+top+'</ul></div>':'')+
-      '<p class="hc-price">'+esc(t('hc.o.price'))+'</p><ul class="hc-incl"><li>'+esc(t('hc.o.1'))+'</li><li>'+esc(t('hc.o.2'))+'</li><li>'+esc(t('hc.o.3'))+'</li><li>'+esc(t('hc.o.4'))+'</li></ul>'+
+      '<ul class="hc-incl"><li>'+esc(t('hc.o.1'))+'</li><li>'+esc(t('hc.o.2'))+'</li><li>'+esc(t('hc.o.3'))+'</li><li>'+esc(t('hc.o.4'))+'</li></ul>'+
       '<button type="button" class="btn btn-light hc-cta" id="hcCta">'+esc(t('hc.o.cta'))+' →</button><small>'+esc(t('hc.o.fine'))+'</small></div></div>';
   }else{
     h+='<div class="hc-okbox"><h3>✓ '+esc(t('hc.ok.h'))+'</h3><p>'+esc(t('hc.ok.p'))+'</p><a class="btn btn-line" href="#contact">'+esc(t('hc.ok.b'))+'</a></div>';
@@ -170,7 +180,7 @@ function render(r){
   animate();
   $('hcAgain').onclick=function(){res.hidden=true;inp.readOnly=false;inp.focus();inp.select();form.scrollIntoView({behavior:'smooth',block:'center'})};
   var mo=$('hcMore');if(mo)mo.onclick=function(){var open=res.classList.toggle('all');mo.setAttribute('aria-expanded',open);mo.textContent=open?t('hc.issues.less'):t('hc.issues.more')+' ('+iss.length+')'};
-  var cta=$('hcCta');if(cta)cta.onclick=openLead;
+  res.querySelectorAll('#hcCta,.hc-fix').forEach(function(b){b.onclick=openLead});
 }
 function animate(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;

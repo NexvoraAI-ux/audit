@@ -123,3 +123,30 @@
 .hc-dlg .errmsg{padding:12px 14px;border-radius:10px;background:#FDF1F1;color:#A11D1D;border:1px solid #F1C6C6;font-size:.94rem}
 .hc h3{color:#fff}.hc-okbox h3{color:#3DDC97}
 .hc-cwv li b{white-space:nowrap}
+.hc-top{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px;margin-bottom:14px}
+.hc-big{display:grid;place-items:center}
+.hc-big .hc-ring svg{width:min(150px,100%)}
+.hc-big .hc-ring b{top:min(75px,calc(50% - 22px));font-size:clamp(1.8rem,4vw,2.6rem)}
+.hc-big .hc-ring span{font-size:1rem;font-weight:600}
+.hc-q{margin-bottom:6px}
+.hc-q-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.hc-q-h small{color:#8E9BB8}
+.hc-rings.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hc-cwv{margin-bottom:14px}
+.hc-cwv ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px}
+.hc-pr{align-items:start}
+.hc-recs ul{list-style:none;margin:14px 0 0;padding:0}
+.hc-recs li{padding:14px 0 14px 30px;border-top:1px solid rgba(255,255,255,.08);position:relative}
+.hc-recs li::before{content:"→";position:absolute;left:0;top:14px;color:#7FD6FF;font-weight:700}
+.hc-recs li p{margin:4px 0 0;color:#C4CEE2;font-size:.92rem}
+.hc-recs li small{display:inline-block;margin-top:6px;color:#9DB4FF;font-size:.84rem}
+.hc-pr{grid-template-columns:1fr 1fr}
+.hc-offer .hc-price{margin-bottom:14px}
+@media (max-width:860px){.hc-top{grid-template-columns:1fr 1fr}.hc-top .hc-load-t{grid-column:1/-1}.hc-pr{grid-template-columns:1fr}}
+@media (max-width:480px){.hc-rings.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hc-rings.three .hc-ring span{font-size:.78rem}.hc-rings.three .hc-ring b{font-size:1.25rem}}
+.hc-alert{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,rgba(255,92,92,.18),rgba(75,120,255,.22));border:1px solid rgba(255,140,140,.45);animation:hcIn .5s .2s ease both}
+.hc-alert b{display:block;font-size:1.15rem}
+.hc-alert span{color:#DCE3F2}
+.hc-alert.ok{background:rgba(61,220,151,.1);border-color:rgba(61,220,151,.4)}.hc-alert.ok b{color:#3DDC97}
+.hc-fix{min-height:50px;padding:0 24px;font-size:1rem}
+@media (max-width:640px){.hc-fix{width:100%}}
