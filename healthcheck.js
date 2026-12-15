@@ -149,7 +149,7 @@ function render(r){
   animate();
   $('hcAgain').onclick=function(){res.hidden=true;inp.readOnly=false;inp.focus();inp.select();form.scrollIntoView({behavior:'smooth',block:'center'})};
   var mo=$('hcMore');if(mo)mo.onclick=function(){var open=res.classList.toggle('all');mo.setAttribute('aria-expanded',open);mo.textContent=open?t('hc.issues.less'):t('hc.issues.more')+' ('+iss.length+')'};
-  res.querySelectorAll('#hcCta,.hc-fix').forEach(function(b){b.onclick=openLead});
+  res.querySelectorAll('#hcCta,.hc-fix').forEach(function(b){b.onclick=openPay});
 }
 function animate(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -224,6 +224,30 @@ lf.addEventListener('submit',function(e){
   fetch(CFG.formApi,{method:'POST',body:new URLSearchParams({form:'Website Health Check lead',name:name+' ('+company+')',email:email,website:web,topic:'Website optimisation from EUR '+HC.offerFrom,message:msg,lang:lang(),company_url:''})})
     .then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error('x');lf.hidden=true;ok.textContent=t('hc.f.ok');ok.hidden=false;lf.reset()})
     .catch(mail).then(function(){b.disabled=false;b.textContent=old});
+});
+
+/* ---------- direct purchase: €199 optimisation via Stripe Checkout ---------- */
+var pd=$('hcPay'),pf=$('hcPayForm');
+function openPay(){
+  if(!last)return;
+  $('hpFor').textContent=last.host;
+  $('hpErr').hidden=true;var b=pf.querySelector('button[type=submit]');b.disabled=false;b.textContent=t('hc.p.pay');
+  if(pd.showModal)pd.showModal();else pd.setAttribute('open','');
+}
+function closePay(){if(pd.close)pd.close();else pd.removeAttribute('open')}
+$('hpClose').addEventListener('click',closePay);
+pd.addEventListener('click',function(e){if(e.target===pd)closePay()});
+$('hpQuote').addEventListener('click',function(e){e.preventDefault();closePay();openLead()});
+pf.addEventListener('submit',function(e){
+  e.preventDefault();var er=$('hpErr'),b=pf.querySelector('button[type=submit]');er.hidden=true;
+  if(!pf.checkValidity()){pf.reportValidity();return}
+  b.disabled=true;b.textContent=t('hc.p.going');
+  fetch(HC.api,{method:'POST',body:new URLSearchParams({a:'prep',url:last.url,lang:lang(),summary:issueText(last).slice(0,6000)})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.ok||!/^https:\/\/buy\.stripe\.com\//.test(j.pay))throw new Error('prep');
+      try{store('nx-hc-order',JSON.stringify({url:last.url,at:Date.now()}))}catch(x){}
+      location.href=j.pay;
+    }).catch(function(){er.textContent=t('hc.p.err');er.hidden=false;b.disabled=false;b.textContent=t('hc.p.pay')});
 });
 window.NX_HC={normalise:normalise,cfg:HC};   // exposed for testing
 })();

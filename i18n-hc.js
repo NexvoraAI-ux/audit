@@ -166,3 +166,55 @@ window.NX_HC_EXPLAIN={
 'valid-source-maps':['Developer debugging files are missing for large scripts.','Debugbestanden voor ontwikkelaars ontbreken bij grote scripts.']
 };
 })();
+/* Payment window + onboarding strings [en, nl, fr, ar] */
+(function(){
+var A={
+'hc.p.h':['Website optimisation','Website-optimalisatie','Optimisation de site','تحسين الموقع'],
+'hc.p.price':['€199 one-time · incl. VAT','€199 eenmalig · incl. btw','199 € unique · TVA comprise','199 يورو لمرة واحدة · شاملة الضريبة'],
+'hc.p.for':['For','Voor','Pour','لموقع'],
+'hc.p.inc':['What is included','Wat is inbegrepen','Ce qui est inclus','ما الذي يشمله'],
+'hc.p.i1':['Speed optimisation of your existing website: image compression and modern formats, caching, and fixing render-blocking code.','Snelheidsoptimalisatie van je bestaande website: afbeeldingen comprimeren en moderne formaten, caching en render-blokkerende code oplossen.','Optimisation de la vitesse de votre site existant : compression d’images et formats modernes, cache, code bloquant le rendu.','تحسين سرعة موقعك الحالي: ضغط الصور وصيغ حديثة، التخزين المؤقت، وإصلاح الشيفرة التي تعيق العرض.'],
+'hc.p.i2':['Mobile performance improvements.','Betere prestaties op mobiel.','Meilleures performances sur mobile.','تحسين الأداء على الهاتف.'],
+'hc.p.i3':['Technical fixes within the agreed scope, based on the problems found in your scan (for example SEO tags, image descriptions, contrast, browser errors).','Technische verbeteringen binnen de afgesproken scope, op basis van de problemen uit je scan (bijvoorbeeld SEO-tags, beschrijvingen van afbeeldingen, contrast, browserfouten).','Corrections techniques dans le périmètre convenu, selon les problèmes de votre analyse (balises SEO, descriptions d’images, contraste, erreurs du navigateur).','إصلاحات تقنية ضمن النطاق المتفق عليه بناءً على مشاكل فحصك (مثل وسوم SEO، أوصاف الصور، التباين، أخطاء المتصفح).'],
+'hc.p.i4':['Before-and-after performance report (Google PageSpeed).','Prestatierapport voor en na (Google PageSpeed).','Rapport de performance avant/après (Google PageSpeed).','تقرير أداء قبل وبعد (Google PageSpeed).'],
+'hc.p.exc':['Not included','Niet inbegrepen','Non inclus','غير مشمول'],
+'hc.p.x':['Major redesigns, new pages or features, rebuilding the website, content writing, and third-party costs such as hosting, domain or plugin licences.','Grote herontwerpen, nieuwe pagina’s of functies, de website opnieuw bouwen, teksten schrijven en kosten van derden zoals hosting, domein of pluginlicenties.','Refontes majeures, nouvelles pages ou fonctionnalités, reconstruction du site, rédaction de contenu et frais tiers (hébergement, domaine, licences).','إعادة التصميم الكبيرة، صفحات أو ميزات جديدة، إعادة بناء الموقع، كتابة المحتوى، وتكاليف الجهات الأخرى مثل الاستضافة أو النطاق أو التراخيص.'],
+'hc.p.how':['How it works','Hoe het werkt','Comment ça marche','كيف تتم العملية'],
+'hc.p.s1':['Pay securely with Stripe. You receive a receipt by email.','Betaal veilig via Stripe. Je ontvangt een betalingsbewijs per e-mail.','Payez en toute sécurité via Stripe. Vous recevez un reçu par e-mail.','ادفع بأمان عبر Stripe وستصلك إيصال بالبريد.'],
+'hc.p.s2':['Complete a short onboarding form (2 minutes).','Vul een kort onboardingformulier in (2 minuten).','Remplissez un court formulaire (2 minutes).','املأ نموذجاً قصيراً (دقيقتان).'],
+'hc.p.s3':['We confirm the scope and timing with you and ask for access to your website before we start.','We bevestigen scope en timing met jou en vragen toegang tot je website voordat we starten.','Nous confirmons avec vous le périmètre et le calendrier et demandons l’accès à votre site avant de commencer.','نؤكد معك النطاق والتوقيت ونطلب الوصول إلى موقعك قبل البدء.'],
+'hc.p.cancel':['You can cancel for a full refund before work starts.','Je kunt annuleren met volledige terugbetaling zolang het werk niet gestart is.','Vous pouvez annuler avec remboursement intégral avant le début des travaux.','يمكنك الإلغاء مع استرداد كامل قبل بدء العمل.'],
+'hc.p.methods':['Bancontact · iDEAL · Visa · Mastercard · Apple Pay · Google Pay (where available)','Bancontact · iDEAL · Visa · Mastercard · Apple Pay · Google Pay (waar beschikbaar)','Bancontact · iDEAL · Visa · Mastercard · Apple Pay · Google Pay (si disponible)','Bancontact · iDEAL · Visa · Mastercard · Apple Pay · Google Pay (حسب التوفر)'],
+'hc.p.agree':['I have read what is included and agree to the','Ik heb gelezen wat inbegrepen is en ga akkoord met de','J’ai lu ce qui est inclus et j’accepte les','قرأت ما يشمله العرض وأوافق على'],
+'hc.p.terms':['terms','voorwaarden','conditions','الشروط'],
+'hc.p.pay':['Pay €199 securely','Betaal €199 veilig','Payer 199 € en sécurité','ادفع 199 يورو بأمان'],
+'hc.p.going':['Opening secure checkout…','Beveiligde betaalpagina openen…','Ouverture du paiement sécurisé…','فتح صفحة الدفع الآمنة…'],
+'hc.p.err':['The payment page could not be opened. Please try again or email sales@nexvoraaistudio.com.','De betaalpagina kon niet geopend worden. Probeer opnieuw of mail sales@nexvoraaistudio.com.','La page de paiement n’a pas pu s’ouvrir. Réessayez ou écrivez à sales@nexvoraaistudio.com.','تعذّر فتح صفحة الدفع. حاول مجدداً أو راسل sales@nexvoraaistudio.com.'],
+'hc.p.quote':['Prefer a free quote first?','Liever eerst een gratis offerte?','Plutôt un devis gratuit d’abord ?','تفضّل عرض سعر مجاني أولاً؟'],
+'hc.p.secure':['Secure payment by Stripe. We never see your card details.','Veilige betaling via Stripe. Wij zien je kaartgegevens nooit.','Paiement sécurisé par Stripe. Nous ne voyons jamais vos données de carte.','دفع آمن عبر Stripe. لا نطّلع أبداً على بيانات بطاقتك.'],
+'hc.o.fine':['One-time price, incl. VAT. You see exactly what is included before you pay.','Eenmalige prijs, incl. btw. Je ziet precies wat inbegrepen is voordat je betaalt.','Prix unique, TVA comprise. Vous voyez exactement ce qui est inclus avant de payer.','سعر لمرة واحدة شامل الضريبة. ترى بالضبط ما يشمله قبل الدفع.'],
+'ob.title':['Welcome! Let’s get started','Welkom! Laten we starten','Bienvenue ! Commençons','مرحباً! لنبدأ'],
+'ob.checking':['Checking your payment with Stripe…','Je betaling wordt gecontroleerd bij Stripe…','Vérification de votre paiement auprès de Stripe…','جارٍ التحقق من دفعتك لدى Stripe…'],
+'ob.paid':['Payment confirmed','Betaling bevestigd','Paiement confirmé','تم تأكيد الدفع'],
+'ob.order':['Order number','Bestelnummer','Numéro de commande','رقم الطلب'],
+'ob.intro':['Thank you for your order. Tell us a bit more so our specialist can start. We also emailed you a secure link, so you can finish this later.','Bedankt voor je bestelling. Vertel ons iets meer zodat onze specialist kan starten. We stuurden je ook een veilige link per e-mail, zodat je dit later kunt afwerken.','Merci pour votre commande. Donnez-nous quelques détails pour que notre spécialiste commence. Nous vous avons aussi envoyé un lien sécurisé pour terminer plus tard.','شكراً لطلبك. أخبرنا بالمزيد ليبدأ مختصنا. أرسلنا لك أيضاً رابطاً آمناً لإكمال ذلك لاحقاً.'],
+'ob.name':['Full name','Volledige naam','Nom complet','الاسم الكامل'],
+'ob.company':['Company name','Bedrijfsnaam','Nom de l’entreprise','اسم الشركة'],
+'ob.email':['Email address','E-mailadres','Adresse e-mail','البريد الإلكتروني'],
+'ob.web':['Website URL','Website-URL','URL du site','رابط الموقع'],
+'ob.info':['Additional information or specific requests','Extra informatie of specifieke wensen','Informations complémentaires ou demandes spécifiques','معلومات إضافية أو طلبات محددة'],
+'ob.info.ph':['For example: which pages matter most, your CMS (WordPress, Shopify, Wix…), who manages your hosting.','Bijvoorbeeld: welke pagina’s het belangrijkst zijn, je CMS (WordPress, Shopify, Wix…), wie je hosting beheert.','Par exemple : pages les plus importantes, votre CMS (WordPress, Shopify, Wix…), qui gère l’hébergement.','مثلاً: أهم الصفحات، نظام إدارة المحتوى (WordPress، Shopify، Wix…)، من يدير الاستضافة.'],
+'ob.phone':['Phone number (optional)','Telefoonnummer (optioneel)','Téléphone (facultatif)','رقم الهاتف (اختياري)'],
+'ob.priv':['We use these details only to deliver your order.','We gebruiken deze gegevens alleen om je bestelling uit te voeren.','Nous utilisons ces données uniquement pour exécuter votre commande.','نستخدم هذه البيانات فقط لتنفيذ طلبك.'],
+'ob.send':['Send my details','Verstuur mijn gegevens','Envoyer mes informations','أرسل بياناتي'],
+'ob.sending':['Sending…','Versturen…','Envoi…','جارٍ الإرسال…'],
+'ob.done':['All set! We received your details. Our specialist will contact you to confirm the scope and timing before we start.','Alles in orde! We hebben je gegevens ontvangen. Onze specialist neemt contact op om scope en timing te bevestigen voordat we starten.','C’est tout bon ! Nous avons reçu vos informations. Notre spécialiste vous contactera pour confirmer le périmètre et le calendrier.','تم! استلمنا بياناتك. سيتواصل معك مختصنا لتأكيد النطاق والتوقيت قبل البدء.'],
+'ob.again':['You already completed onboarding. You can update your details below.','Je hebt de onboarding al ingevuld. Je kunt je gegevens hieronder aanpassen.','Vous avez déjà complété l’onboarding. Vous pouvez modifier vos informations ci-dessous.','لقد أكملت البيانات مسبقاً. يمكنك تحديثها أدناه.'],
+'ob.unpaid':['We could not confirm a completed payment for this link. If you just paid, wait a minute and refresh. Still a problem? Email sales@nexvoraaistudio.com.','We konden geen voltooide betaling bevestigen voor deze link. Net betaald? Wacht een minuut en vernieuw de pagina. Blijft het probleem? Mail sales@nexvoraaistudio.com.','Nous n’avons pas pu confirmer de paiement finalisé pour ce lien. Vous venez de payer ? Patientez une minute et actualisez. Sinon, écrivez à sales@nexvoraaistudio.com.','لم نتمكن من تأكيد دفعة مكتملة لهذا الرابط. إذا دفعت للتو، انتظر دقيقة وحدّث الصفحة. إن استمرت المشكلة راسل sales@nexvoraaistudio.com.'],
+'ob.err':['Something went wrong. Please try again or email sales@nexvoraaistudio.com.','Er ging iets mis. Probeer opnieuw of mail sales@nexvoraaistudio.com.','Une erreur est survenue. Réessayez ou écrivez à sales@nexvoraaistudio.com.','حدث خطأ. حاول مجدداً أو راسل sales@nexvoraaistudio.com.'],
+'ob.invalid':['Please fill in your name, company, a valid email address and website.','Vul je naam, bedrijf, een geldig e-mailadres en website in.','Indiquez votre nom, entreprise, un e-mail valide et le site.','يرجى إدخال الاسم والشركة وبريد صالح والموقع.'],
+'ob.test':['TEST MODE: no real payment was made.','TESTMODUS: er werd geen echte betaling gedaan.','MODE TEST : aucun paiement réel.','وضع الاختبار: لم تتم أي دفعة حقيقية.'],
+'ob.back':['Back to the website','Terug naar de website','Retour au site','العودة إلى الموقع']
+};
+for(var k in A)window.NX_T[k]=A[k];
+})();
