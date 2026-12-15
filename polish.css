@@ -64,3 +64,8 @@ b,strong{font-weight:600}
 :focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
 .hp-list dd,.hp-ring b{direction:ltr;unicode-bidi:isolate}
 [dir=rtl] .hero h1,[dir=rtl] .hc h2,[dir=rtl] h2{line-height:1.3;letter-spacing:0}
+/* Arabic: never let the page pan sideways on phones (tables keep their own scroll box) */
+html[dir=rtl] body{overflow-x:hidden}
+html[dir=rtl] .pk,html[dir=rtl] .pk-more>div,html[dir=rtl] .plan{min-width:0;text-align:start}
+html[dir=rtl] .pk li,html[dir=rtl] .plan li,html[dir=rtl] .ticks li{overflow-wrap:anywhere}
+html[dir=rtl] .pk-price,html[dir=rtl] .price{direction:ltr;text-align:right}
