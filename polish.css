@@ -68,3 +68,6 @@ b,strong{font-weight:600}
 html[dir=rtl] body{overflow-x:hidden}
 html[dir=rtl] .pk,html[dir=rtl] .pk-more>div,html[dir=rtl] .plan{min-width:0;text-align:start}
 html[dir=rtl] .pk li,html[dir=rtl] .plan li,html[dir=rtl] .ticks li{overflow-wrap:anywhere}
+/* Arabic: no letter spacing; texts inside the before/after slider read right to left */
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] b,html[dir=rtl] strong,html[dir=rtl] .wd-h3,html[dir=rtl] .btn{letter-spacing:0}
+html[dir=rtl] .ba-site,html[dir=rtl] .ba-tag,html[dir=rtl] .ba-b{direction:rtl}
