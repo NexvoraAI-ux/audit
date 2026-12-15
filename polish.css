@@ -68,4 +68,3 @@ b,strong{font-weight:600}
 html[dir=rtl] body{overflow-x:hidden}
 html[dir=rtl] .pk,html[dir=rtl] .pk-more>div,html[dir=rtl] .plan{min-width:0;text-align:start}
 html[dir=rtl] .pk li,html[dir=rtl] .plan li,html[dir=rtl] .ticks li{overflow-wrap:anywhere}
-html[dir=rtl] .pk-price,html[dir=rtl] .price{direction:ltr;text-align:right}
