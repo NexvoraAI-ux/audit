@@ -331,9 +331,9 @@ function invoicePdf(o) {
     '<p><b>Klant / Customer</b><br>' + cust + '</p>' +
     '<table width="100%" cellpadding="8" style="border-collapse:collapse;margin-top:16px"><tr style="background:#F5F7FA"><th align="left">Omschrijving / Description</th><th>Aantal / Qty</th><th align="right">Excl. btw</th><th align="right">Btw 21%</th><th align="right">Totaal</th></tr>' +
     '<tr style="border-bottom:1px solid #E1E6EE"><td>Professional Website Optimization – ' + esc(o.scanned_url || o.website || '') + '<br><span style="color:#5A6781">Snelheidsoptimalisatie, mobiele prestaties, technische verbeteringen binnen de afgesproken scope, prestatierapport voor/na.</span></td>' +
-    '<td align="center">1</td><td align="right">' + eur(net) + '</td><td align="right">' + eur(vat) + '</td><td align="right">' + eur(total) + '</td></tr></table>' +
-    '<table align="right" cellpadding="4" style="margin-top:12px"><tr><td>Maatstaf van heffing / Taxable amount</td><td align="right">' + eur(net) + '</td></tr><tr><td>Btw / VAT 21%</td><td align="right">' + eur(vat) + '</td></tr>' +
-    '<tr><td><b>Totaal / Total</b></td><td align="right"><b>' + eur(total) + '</b></td></tr><tr><td colspan="2" style="color:#0E8A5F"><b>Betaald / Paid</b> – Stripe, ' + d + '</td></tr></table>' +
+    '<td align="center">1</td><td align="right" style="white-space:nowrap">' + eur(net) + '</td><td align="right" style="white-space:nowrap">' + eur(vat) + '</td><td align="right" style="white-space:nowrap">' + eur(total) + '</td></tr></table>' +
+    '<table align="right" cellpadding="4" style="margin-top:12px"><tr><td>Maatstaf van heffing / Taxable amount</td><td align="right" style="white-space:nowrap">' + eur(net) + '</td></tr><tr><td>Btw / VAT 21%</td><td align="right" style="white-space:nowrap">' + eur(vat) + '</td></tr>' +
+    '<tr><td><b>Totaal / Total</b></td><td align="right" style="white-space:nowrap"><b>' + eur(total) + '</b></td></tr><tr><td colspan="2" style="color:#0E8A5F"><b>Betaald / Paid</b> – Stripe, ' + d + '</td></tr></table>' +
     '<div style="clear:both;padding-top:40px;color:#5A6781;font-size:10px">NEXVORA AI Studio is een handelsnaam van ' + SELLER.legal + '. NEXVORA AI Studio is a trade name of ' + SELLER.legal + '.</div></body></html>';
   return Utilities.newBlob(html, 'text/html', 'invoice.html').getAs('application/pdf').setName('Factuur-Invoice-' + o.invoice_no + '.pdf');
 }
