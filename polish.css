@@ -1,0 +1,64 @@
+/* Polish pass (unslop by @heydamir, CC BY 4.0): quiet chrome, one moment (the real scan card), calmer type */
+
+/* no layout jumps while texts load: show the page once the language is applied (fallback after 2.5 s) */
+#hdr{min-height:var(--hdr)}
+.nx-wait main,.nx-wait #hdr,.nx-wait footer,.nx-wait #ftr{visibility:hidden;animation:nxShow 0s 2.5s forwards}
+@keyframes nxShow{to{visibility:visible}}
+
+/* type: weights 400/500, 600 only for small emphasis */
+h1,h2,.hero h1,.sp-hero h1,.hc h2,.wd-top h2{font-weight:520}
+h3{font-weight:560}
+h4,.ba-site h4,.wd-hero h4,.ftr-grid h4{font-weight:600}
+.brand{font-weight:600}
+.pk-price{font-weight:500}
+.btn{font-weight:550}
+b,strong{font-weight:600}
+.cmp .y,.rc .y,.y .sr{font-weight:600}
+
+/* hero: plain navy, no glowing grid or light blob */
+.hero::before,.hero::after{display:none}
+.hero{background:var(--navy)}
+.hero-in>*{animation:none}
+.hero .cta.cta2{display:flex;gap:12px;flex-wrap:wrap}
+.hero .cta.cta2 .btn{min-width:200px}
+
+/* the one moment: a real scan of this site */
+.hproof{margin:0;justify-self:end;width:100%;max-width:440px;background:#0F1E40;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px 24px 24px;color:#fff;font-variant-numeric:tabular-nums}
+.hp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem}
+.hp-url{display:inline-flex;align-items:center;gap:8px;color:#DCE4F4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp-url svg{width:16px;height:16px;flex:none;fill:none;stroke:#93A2C2;stroke-width:1.5}
+.hp-src{color:#93A2C2;font-size:.8rem;white-space:nowrap}
+.hp-rings{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px 0 20px}
+.hp-ring{position:relative;display:grid;justify-items:center;gap:8px;text-align:center}
+.hp-ring svg{width:112px;height:112px;transform:rotate(-90deg)}
+.hp-ring circle{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5}
+.hp-ring .arc{stroke:var(--rc);stroke-linecap:round;stroke-dasharray:var(--v) 100}
+.hp-ring.ok{--rc:#3DBE84}.hp-ring.mid{--rc:#E8A33D}.hp-ring.bad{--rc:#E5534B}
+.hp-ring b{position:absolute;top:0;left:0;right:0;height:112px;display:grid;place-items:center;font-size:2rem;font-weight:500;letter-spacing:-.02em;color:#fff}
+.hp-ring span{font-size:.9rem;color:#C4CEE2}
+.hp-list{margin:0;padding:4px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+.hp-list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.92rem}
+.hp-list dt{color:#C4CEE2}.hp-list dd{margin:0;color:#fff;font-weight:500}
+.hp-note{margin:16px 0 0;font-size:.82rem;line-height:1.5;color:#93A2C2}
+@media (max-width:900px){.hproof{justify-self:stretch;max-width:none;margin-top:8px}}
+@media (max-width:480px){.hproof{padding:16px 16px 20px}.hp-ring svg{width:96px;height:96px}.hp-ring b{height:96px;font-size:1.7rem}.hero .cta.cta2 .btn{min-width:0;width:100%}}
+
+/* scanner section: same navy, solid headline, no washes or glows */
+.hc{background:var(--navy)}
+.hc::before{display:none}
+.hc h2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+.hc-badge{background:none;border:0;padding:0;border-radius:0;font-weight:500;color:#93A2C2;font-size:.92rem}
+.hc-badge::before{display:none}
+.hc-inrow{box-shadow:none;backdrop-filter:none;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.hc-inrow:focus-within{box-shadow:0 0 0 3px rgba(75,120,255,.35);border-color:rgba(143,176,255,.6)}
+.hc-go{background:var(--blue);box-shadow:none}
+.hc-go:hover{background:#1944BA;filter:none;transform:none}
+
+/* buttons and cards: no lift, no coloured shadows */
+.btn:hover,.btn-primary:hover,.btn-light:hover{transform:none;box-shadow:none}
+.btn:active{transform:scale(.98)}
+.btn{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .1s ease}
+.pk.rec{box-shadow:0 16px 32px -24px rgba(7,17,38,.5)}
+.plan.dark{box-shadow:0 16px 32px -24px rgba(7,17,38,.5)}
+.pk-badge{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;border-radius:8px;padding:4px 10px}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}

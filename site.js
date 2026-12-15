@@ -220,7 +220,7 @@ function beforeAfter(){
   function u(){var v=r.value;b.style.clipPath='inset(0 '+(100-v)+'% 0 0)';h.style.left=v+'%'}
   r.addEventListener('input',u);u();
 }
-chrome();header();apply();portfolio();beforeAfter();consoleDemo();tabs();bot();booking();flow();forms();reqLinks();
+chrome();header();apply();document.documentElement.classList.remove('nx-wait');portfolio();beforeAfter();consoleDemo();tabs();bot();booking();flow();forms();reqLinks();
 /* arriving from a demo at e.g. #contact: texts and images load after the first jump, so go to the right place again */
 function anchor(){var h=location.hash,e=h.length>1&&document.getElementById(h.slice(1)),moved=false;if(!e)return;['wheel','touchstart','keydown','pointerdown'].forEach(function(x){window.addEventListener(x,function(){moved=true},{passive:true,once:true})});[60,500,1300].forEach(function(ms){setTimeout(function(){if(!moved)e.scrollIntoView({behavior:'instant',block:'start'})},ms)})}
 anchor();
