@@ -160,7 +160,8 @@ function parsePsi(resp) {
 /* ================= storage (private Google Sheet) ================= */
 var SCAN_COLS = ['ref', 'created', 'url', 'lang', 'summary'];
 var ORDER_COLS = ['order_no', 'created', 'mode', 'payment_status', 'session_id', 'payment_intent', 'amount_eur', 'stripe_email', 'stripe_name', 'stripe_phone',
-  'scan_ref', 'scanned_url', 'scan_summary', 'lang', 'token', 'emails_sent', 'onboarded', 'full_name', 'company', 'email', 'phone', 'website', 'info'];
+  'scan_ref', 'scanned_url', 'scan_summary', 'lang', 'token', 'emails_sent', 'onboarded', 'full_name', 'company', 'email', 'phone', 'website', 'info',
+  'invoice_no', 'vat_treatment', 'customer_vat', 'customer_address'];
 function book() {
   var id = prop('SHEET_ID');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (x) {} }
@@ -227,10 +228,12 @@ function upsertOrder(s, m) {
       var scanRow = findRow(sheet('Scans'), 'ref', s.client_reference_id), scan = scanRow ? rowObj(sheet('Scans'), scanRow, SCAN_COLS) : {};
       var cd = s.customer_details || {};
       sh.appendRow([no, new Date(), m, 'paid', s.id, s.payment_intent || '', s.amount_total / 100, safeCell(cd.email || ''), safeCell(cd.name || ''), safeCell(cd.phone || ''),
-        s.client_reference_id || '', scan.url || '', safeCell(scan.summary || ''), scan.lang || 'nl', rnd(40), '', '', '', '', '', '', '', '']);
+        s.client_reference_id || '', scan.url || '', safeCell(scan.summary || ''), scan.lang || 'nl', rnd(40), '', '', '', '', '', '', '', '',
+        '', vatOf(cd).treatment, vatOf(cd).id, safeCell(addr(cd.address))]);
       r = sh.getLastRow(); isNew = true;
     }
     o = rowObj(sh, r, ORDER_COLS);
+    if (!o.invoice_no && o.vat_treatment === 'BE21') { setCells(sh, r, ORDER_COLS, { invoice_no: nextInvoiceNo(m) }); o = rowObj(sh, r, ORDER_COLS); }
     if (!o.emails_sent) { send = true; setCells(sh, r, ORDER_COLS, { emails_sent: 'sending' }); }
   } finally { lock.releaseLock(); }
   if (send) {
@@ -292,6 +295,49 @@ function installTrigger() {
   ScriptApp.newTrigger('pollPayments').timeBased().everyMinutes(5).create();
 }
 
+
+/* ================= VAT + invoices (free: generated here, no paid Stripe Invoicing/Tax) =================
+ * Assumption (have your accountant confirm): €199 is VAT-inclusive at the Belgian 21% rate for consumers and Belgian
+ * businesses (net €164.46 + VAT €34.54). A business customer from another EU country who enters a non-Belgian EU VAT
+ * number at checkout falls under the reverse-charge rule: no automatic invoice is issued; sales@ is alerted to verify
+ * the number (VIES) and issue a reverse-charge invoice / settle the VAT difference. Non-EU business: also manual review. */
+var SELLER = { brand: 'NEXVORA AI Studio', legal: 'Hallak bv', vat: 'BE1038952251', addr: 'Brusselsestraat 122, 9200 Dendermonde, België / Belgium', email: 'sales@nexvoraaistudio.com' };
+var EU = 'AT BE BG CY CZ DE DK EE EL GR ES FI FR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK XI'.split(' ');
+function vatOf(cd) {
+  var ids = (cd && cd.tax_ids) || [], id = ids.filter(function (x) { return x && x.value; })[0];
+  if (!id) return { treatment: 'BE21', id: '' };
+  var v = String(id.value).replace(/\s/g, '').toUpperCase(), cc = v.slice(0, 2);
+  if (id.type === 'eu_vat' && cc !== 'BE' && EU.indexOf(cc) > -1) return { treatment: 'EU_REVERSE_CHARGE_REVIEW', id: v };
+  if (id.type === 'eu_vat' || cc === 'BE') return { treatment: 'BE21', id: v };
+  return { treatment: 'NON_EU_BUSINESS_REVIEW', id: id.type + ':' + v };
+}
+function addr(a) { if (!a) return ''; return [a.line1, a.line2, [a.postal_code, a.city].filter(String).join(' '), a.state, a.country].filter(function (x) { return x; }).join(', '); }
+function nextInvoiceNo(m) {
+  var y = Utilities.formatDate(new Date(), 'Europe/Brussels', 'yyyy'), k = (m === 'live' ? 'INV_SEQ_' : 'INV_SEQ_TEST_') + y, ps = PropertiesService.getScriptProperties();
+  var n = (+(ps.getProperty(k) || 0)) + 1; ps.setProperty(k, String(n));     // called inside the script lock: strictly sequential, no gaps
+  return (m === 'live' ? '' : 'TEST-') + y + '-' + ('0000' + n).slice(-4);
+}
+function eur(n) { return '€ ' + n.toFixed(2).replace('.', ','); }
+function invoicePdf(o) {
+  var total = CFG.amount / 100, net = Math.round(total / 1.21 * 100) / 100, vat = Math.round((total - net) * 100) / 100;
+  var d = Utilities.formatDate(new Date(o.created), 'Europe/Brussels', 'dd/MM/yyyy');
+  var cust = esc(o.company || o.stripe_name) + (o.full_name && o.company ? '<br>' + esc(o.full_name) : '') + '<br>' + esc(o.customer_address || '') + (o.customer_vat ? '<br>BTW/VAT: ' + esc(o.customer_vat) : '') + '<br>' + esc(o.stripe_email);
+  var html = '<html><body style="font-family:Arial,sans-serif;color:#14213D;font-size:12px;padding:30px">' +
+    (o.mode !== 'live' ? '<p style="color:#B00;font-weight:bold">TEST – GEEN GELDIGE FACTUUR / NOT A VALID INVOICE</p>' : '') +
+    '<table width="100%"><tr><td><div style="font-size:22px;font-weight:bold">NEXVORA <span style="font-weight:normal;color:#5A6781">AI Studio</span></div>' +
+    '<div>' + SELLER.legal + '<br>' + SELLER.addr + '<br>BTW/VAT: ' + SELLER.vat + '<br>' + SELLER.email + '</div></td>' +
+    '<td align="right" valign="top"><div style="font-size:20px;font-weight:bold">FACTUUR / INVOICE</div><div>Nr: <b>' + o.invoice_no + '</b><br>Datum / Date: ' + d +
+    '<br>Bestelling / Order: ' + o.order_no + '</div></td></tr></table><hr style="border:0;border-top:1px solid #E1E6EE;margin:20px 0">' +
+    '<p><b>Klant / Customer</b><br>' + cust + '</p>' +
+    '<table width="100%" cellpadding="8" style="border-collapse:collapse;margin-top:16px"><tr style="background:#F5F7FA"><th align="left">Omschrijving / Description</th><th>Aantal / Qty</th><th align="right">Excl. btw</th><th align="right">Btw 21%</th><th align="right">Totaal</th></tr>' +
+    '<tr style="border-bottom:1px solid #E1E6EE"><td>Professional Website Optimization – ' + esc(o.scanned_url || o.website || '') + '<br><span style="color:#5A6781">Snelheidsoptimalisatie, mobiele prestaties, technische verbeteringen binnen de afgesproken scope, prestatierapport voor/na.</span></td>' +
+    '<td align="center">1</td><td align="right">' + eur(net) + '</td><td align="right">' + eur(vat) + '</td><td align="right">' + eur(total) + '</td></tr></table>' +
+    '<table align="right" cellpadding="4" style="margin-top:12px"><tr><td>Maatstaf van heffing / Taxable amount</td><td align="right">' + eur(net) + '</td></tr><tr><td>Btw / VAT 21%</td><td align="right">' + eur(vat) + '</td></tr>' +
+    '<tr><td><b>Totaal / Total</b></td><td align="right"><b>' + eur(total) + '</b></td></tr><tr><td colspan="2" style="color:#0E8A5F"><b>Betaald / Paid</b> – Stripe, ' + d + '</td></tr></table>' +
+    '<div style="clear:both;padding-top:40px;color:#5A6781;font-size:10px">NEXVORA AI Studio is een handelsnaam van ' + SELLER.legal + '. NEXVORA AI Studio is a trade name of ' + SELLER.legal + '.</div></body></html>';
+  return Utilities.newBlob(html, 'text/html', 'invoice.html').getAs('application/pdf').setName('Factuur-Invoice-' + o.invoice_no + '.pdf');
+}
+
 /* ================= emails ================= */
 var T = {
   subj: { en: 'Order confirmed', nl: 'Bestelling bevestigd', fr: 'Commande confirmée', ar: 'تم تأكيد الطلب' },
@@ -309,6 +355,7 @@ var T = {
     nl: 'Inbegrepen: snelheidsoptimalisatie, betere prestaties op mobiel, technische verbeteringen binnen de afgesproken scope en een prestatierapport voor en na. Grote herontwerpen en nieuwe ontwikkeling zijn niet inbegrepen.',
     fr: 'Inclus : optimisation de la vitesse, meilleures performances mobiles, corrections techniques dans le périmètre convenu et rapport avant/après. Les refontes majeures et nouveaux développements ne sont pas inclus.',
     ar: 'يشمل: تحسين السرعة، تحسين الأداء على الهاتف، إصلاحات تقنية ضمن النطاق المتفق عليه، وتقرير أداء قبل وبعد. لا يشمل إعادة التصميم الكبيرة أو التطوير الجديد.' },
+  inv: { en: 'Your VAT invoice is attached (PDF).', nl: 'Je btw-factuur zit in bijlage (pdf).', fr: 'Votre facture TVA est jointe (PDF).', ar: 'فاتورتك الضريبية مرفقة (PDF).' },
   q: { en: 'Questions? Just reply to this email.', nl: 'Vragen? Beantwoord gewoon deze e-mail.', fr: 'Des questions ? Répondez simplement à cet e-mail.', ar: 'لديك أسئلة؟ رد على هذه الرسالة.' },
   ob: { en: 'We received your details', nl: 'We hebben je gegevens ontvangen', fr: 'Nous avons reçu vos informations', ar: 'استلمنا بياناتك' },
   obp: { en: 'Thanks! Our specialist will review your website and contact you to confirm the scope and timing before we start.', nl: 'Bedankt! Onze specialist bekijkt je website en neemt contact met je op om scope en timing te bevestigen voordat we starten.',
@@ -322,18 +369,20 @@ function shell(l, inner) {
     '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E1E6EE">' +
     '<div style="background:linear-gradient(135deg,#0A1733,#1F4FD8);padding:22px 26px;color:#fff;font-weight:700;font-size:18px">NEXVORA <span style="font-weight:400;color:#C9D1DD">AI Studio</span></div>' +
     '<div style="padding:26px;font-size:15px;line-height:1.6">' + inner + '</div>' +
-    '<div style="padding:14px 26px;background:#F5F7FA;color:#5A6781;font-size:12px">NEXVORA AI Studio · Hallak bv · BE1038952251 · Brusselsestraat 122, 9200 Dendermonde · ' + CFG.sales + '</div></div></div>';
+    '<div style="padding:14px 26px;background:#F5F7FA;color:#5A6781;font-size:12px">NEXVORA AI Studio is a trade name of Hallak bv · VAT BE1038952251 · Brusselsestraat 122, 9200 Dendermonde · ' + CFG.sales + '</div></div></div>';
 }
 function mailNewOrder(o) {
   var l = o.lang || 'nl', test = o.mode !== 'live' ? '[TEST] ' : '', to = o.stripe_email;
+  var pdf = o.invoice_no ? invoicePdf(o) : null, att = pdf ? [pdf] : [];
   if (to) {
-    MailApp.sendEmail({ to: to, replyTo: CFG.sales, name: 'NEXVORA AI Studio', subject: test + tr('subj', l) + ' ' + o.order_no + ' – Website optimisation',
+    MailApp.sendEmail({ to: to, replyTo: CFG.sales, name: 'NEXVORA AI Studio', attachments: att, subject: test + tr('subj', l) + ' ' + o.order_no + ' – Professional Website Optimization',
       htmlBody: shell(l, '<h2 style="margin:0 0 10px">' + tr('hi', l) + '</h2><p><b>' + o.order_no + '</b></p><p>' + tr('paid', l) + '</p><p>' + tr('next', l) + '</p>' +
         '<p><a href="' + link(o) + '" style="display:inline-block;background:#1F4FD8;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">' + tr('btn', l) + '</a></p>' +
-        '<p style="color:#5A6781;font-size:13px">' + tr('keep', l) + '</p><p style="font-size:13px;color:#5A6781">' + tr('incl', l) + '</p><p>' + tr('q', l) + '</p>') });
+        '<p style="color:#5A6781;font-size:13px">' + tr('keep', l) + '</p>' + (pdf ? '<p style="font-size:13px">' + tr('inv', l) + '</p>' : '') + '<p style="font-size:13px;color:#5A6781">' + tr('incl', l) + '</p><p>' + tr('q', l) + '</p>') });
   }
-  MailApp.sendEmail({ to: CFG.sales, name: 'NEXVORA Scanner', replyTo: to || CFG.sales, subject: test + 'NEW PAID ORDER ' + o.order_no + ' – €' + o.amount_eur + ' – ' + (o.scanned_url || 'website optimisation'),
-    body: 'New paid order (verified with the Stripe API).\n\nOrder: ' + o.order_no + '\nMode: ' + o.mode + '\nAmount: EUR ' + o.amount_eur + '\nStripe session: ' + o.session_id +
+  var review = o.vat_treatment !== 'BE21' ? '\n\n!!! VAT REVIEW NEEDED: ' + o.vat_treatment + ' – customer VAT ' + o.customer_vat + '. No invoice was generated automatically. Verify the number in VIES and issue a reverse-charge invoice / settle the VAT difference (EUR 34.54) with the customer.\n' : '';
+  MailApp.sendEmail({ to: CFG.sales, name: 'NEXVORA Scanner', replyTo: to || CFG.sales, attachments: att, subject: test + (review ? '[VAT REVIEW] ' : '') + 'NEW PAID ORDER ' + o.order_no + ' – €' + o.amount_eur + ' – ' + (o.scanned_url || 'website optimisation'),
+    body: 'New paid order (verified with the Stripe API).' + review + '\n\nOrder: ' + o.order_no + '\nInvoice: ' + (o.invoice_no || '-') + '\nVAT treatment: ' + o.vat_treatment + ' ' + (o.customer_vat || '') + '\nBilling address: ' + o.customer_address + '\n' + '\nMode: ' + o.mode + '\nAmount: EUR ' + o.amount_eur + '\nStripe session: ' + o.session_id +
       '\nPayment intent: ' + o.payment_intent + '\nCustomer (Stripe): ' + o.stripe_name + ' <' + o.stripe_email + '> ' + o.stripe_phone + '\nScanned website: ' + o.scanned_url +
       '\nLanguage: ' + o.lang + '\nOnboarding link (customer): ' + link(o) + '\n\nScan results at purchase:\n' + o.scan_summary + '\n\nOrders sheet: https://docs.google.com/spreadsheets/d/' + prop('SHEET_ID') });
 }
