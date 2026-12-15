@@ -41,7 +41,7 @@ b,strong{font-weight:600}
 .hp-list dt{color:#C4CEE2}.hp-list dd{margin:0;color:#fff;font-weight:500}
 .hp-note{margin:16px 0 0;font-size:.82rem;line-height:1.5;color:#93A2C2}
 @media (max-width:900px){.hproof{justify-self:stretch;max-width:none;margin-top:8px}}
-@media (max-width:480px){.hproof{padding:16px 16px 20px}.hp-ring svg{width:96px;height:96px}.hp-ring b{height:96px;font-size:1.7rem}.hero .cta.cta2 .btn{min-width:0;width:100%}}
+@media (max-width:480px){.hp-top{flex-wrap:wrap;row-gap:4px}.hp-url{white-space:normal}.hproof{padding:16px 16px 20px}.hp-ring svg{width:96px;height:96px}.hp-ring b{height:96px;font-size:1.7rem}.hero .cta.cta2 .btn{min-width:0;width:100%}}
 
 /* scanner section: same navy, solid headline, no washes or glows */
 .hc{background:var(--navy)}
@@ -62,3 +62,5 @@ b,strong{font-weight:600}
 .plan.dark{box-shadow:0 16px 32px -24px rgba(7,17,38,.5)}
 .pk-badge{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;border-radius:8px;padding:4px 10px}
 :focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+.hp-list dd,.hp-ring b{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .hero h1,[dir=rtl] .hc h2,[dir=rtl] h2{line-height:1.3;letter-spacing:0}
