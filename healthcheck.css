@@ -186,4 +186,4 @@
 [dir=rtl] .hp-yes li,[dir=rtl] .hc-iss li,[dir=rtl] .hc-recs li{padding-left:0;padding-right:30px}
 [dir=rtl] .hp-yes li::before,[dir=rtl] .hc-iss li::before,[dir=rtl] .hc-recs li::before{left:auto;right:0}
 [dir=rtl] .hc-recs li::before{content:"←"}
-@media (max-width:480px){.hc-rings.three .hc-ring span{font-size:.7rem;line-height:1.25;overflow-wrap:anywhere;hyphens:auto;padding:0 2px}}
+@media (max-width:480px){.hc-rings.three{gap:4px}.hc-rings.three .hc-ring span{font-size:.66rem;line-height:1.25;white-space:nowrap;letter-spacing:-.01em}}
