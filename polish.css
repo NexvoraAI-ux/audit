@@ -126,3 +126,8 @@ html[dir=rtl] .ba-site,html[dir=rtl] .ba-tag,html[dir=rtl] .ba-b{direction:rtl}
  .swipe-hint{display:block;margin:6px 0 0;font-size:.85rem;color:var(--muted)}
 }
 .swipe-hint{display:none}
+/* a11y: stronger secondary text on light backgrounds, links in text recognisable */
+.cp-note,.pr-sub,.swipe-hint,.tf-cap,.cp-sites>span,.sec-h p,.pk-d{color:#475467}
+main p a:not(.btn),.ab-t a:not(.btn){text-decoration:underline;text-underline-offset:2px}
+.pill.now{color:#0B6B47}
+.cmp .n{color:#667085}
