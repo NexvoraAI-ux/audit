@@ -136,6 +136,7 @@ function render(r){
   else h+='<ul>'+recs.map(function(i){return '<li><b>'+esc(i.title)+'</b><p>'+esc(i.desc)+'</p>'+sav(i)+'</li>'}).join('')+'</ul>';
   h+='</div></div>';
   /* offer or honest positive result */
+  if(window.NXT&&!r.cached)window.NXT('scan_result',bad?'problems':'good');
   if(bad){
     var top=iss.slice(0,3).map(function(i){return '<li>'+esc(i.title)+'</li>'}).join('');
     h+='<div class="hc-offer" id="hcOffer"><div class="hc-offer-in"><h3>'+esc(t('hc.o.h'))+'</h3><p class="hc-price">'+esc(t('hc.o.price'))+'</p><p>'+esc(t('hc.o.p'))+'</p>'+
@@ -246,7 +247,7 @@ pf.addEventListener('submit',function(e){
     .then(function(r){return r.json()}).then(function(j){
       if(!j||!j.ok||!/^https:\/\/buy\.stripe\.com\//.test(j.pay))throw new Error('prep');
       try{store('nx-hc-order',JSON.stringify({url:last.url,at:Date.now()}))}catch(x){}
-      location.href=j.pay;
+      (window.NXT&&window.NXT('checkout_click','optimisation199')),location.href=j.pay;
     }).catch(function(){er.textContent=t('hc.p.err');er.hidden=false;b.disabled=false;b.textContent=t('hc.p.pay')});
 });
 window.NX_HC={normalise:normalise,cfg:HC};   // exposed for testing

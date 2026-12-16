@@ -40,6 +40,7 @@ function doPost(e) {
   try {
     if (p.a === 'prep') return out(prep(p));
     if (p.a === 'onboard') return out(onboard(p));
+    if (p.a === 'ev') return out(trackEvent(p));
     return out({ ok: false, code: 'bad_request' });
   } catch (err) { console.error(err && err.stack || err); return out({ ok: false, code: 'hc.e.gen' }); }
 }
@@ -402,4 +403,27 @@ function selfTest() {
   var r = scan({ url: 'https://www.nexvoraaistudio.com/', lang: 'nl' });
   console.log(r.ok ? 'OK mobile perf ' + r.m.scores.performance + ', desktop perf ' + (r.d && r.d.scores.performance) : 'ERROR ' + r.code);
   console.log('Sheet: https://docs.google.com/spreadsheets/d/' + book().getId() + ' · mode ' + mode() + ' · mail quota left ' + MailApp.getRemainingDailyQuota());
+}
+
+
+/* ================= privacy-friendly site statistics =================
+ * Cookieless, no IP address, no user agent, no personal data. One row per event with
+ * day, hour, event name, page, language, device class (mobile/desktop), traffic source domain
+ * and an optional detail (package name or scan outcome). Capped per day against abuse. */
+var EVENT_COLS = ['date', 'hour', 'event', 'page', 'lang', 'device', 'source', 'detail'];
+var EVENTS_OK = { pageview: 1, scan_start: 1, scan_result: 1, contact_submit: 1, call_submit: 1, checkout_click: 1, fix_click: 1, whatsapp_click: 1, email_click: 1 };
+function clean(v, n) { return String(v || '').replace(/[^\w\-.\/#:]/g, '').slice(0, n || 60); }
+function trackEvent(p) {
+  var ev = clean(p.e, 30);
+  if (!EVENTS_OK[ev]) return { ok: false };
+  var tz = 'Europe/Brussels', now = new Date();
+  var day = Utilities.formatDate(now, tz, 'yyyy-MM-dd'), hour = Utilities.formatDate(now, tz, 'HH');
+  var cache = CacheService.getScriptCache(), ck = 'ev:' + day, n = Number(cache.get(ck) || 0);
+  if (n > 8000) return { ok: false };
+  cache.put(ck, String(n + 1), 21600);
+  var sh = sheet('Events');
+  if (!sh) { sh = book().insertSheet('Events'); sh.appendRow(EVENT_COLS); sh.setFrozenRows(1); }
+  var src = clean(p.r, 60).replace(/^www\./, '');
+  sh.appendRow([day, hour, ev, clean(p.p, 40), clean(p.l, 2), p.d === 'm' ? 'mobile' : 'desktop', src || 'direct', clean(p.x, 40)]);
+  return { ok: true };
 }

@@ -39,7 +39,7 @@ function chrome(){
    'NEXVORA<small>AI Studio</small></a>'+
    '<nav class="nav" id="nav" aria-label="Main">'+
    '<a href="'+depth+'index.html#services" data-i18n="nav.services"></a><a href="'+depth+'website.html" data-i18n="nav.web"></a><a href="'+depth+'3d.html" data-i18n="nav.3d"></a><a href="'+depth+'index.html#packages" data-i18n="nav.packages"></a><a href="'+depth+'index.html#portfolio" data-i18n="nav.demos"></a>'+
-   '<a href="'+depth+'index.html#pricing" data-i18n="nav.pricing"></a><a href="'+depth+'index.html#faq" data-i18n="nav.faq"></a><a href="'+depth+'index.html#contact" data-i18n="nav.contact"></a></nav>'+
+   '<a href="'+depth+'about.html" data-i18n="nav.about"></a><a href="'+depth+'index.html#faq" data-i18n="nav.faq"></a><a href="'+depth+'index.html#contact" data-i18n="nav.contact"></a></nav>'+
    '<div class="hdr-end"><div class="lang" role="group" aria-label="Language">'+L.map(function(l){return '<button type="button" data-l="'+l+'" aria-pressed="false">'+l.toUpperCase()+'</button>'}).join('')+'</div>'+
    '<a class="btn btn-primary btn-sm" href="'+depth+'index.html#contact" data-i18n="nav.cta"></a></div>'+
    '<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" data-i18n-attr="aria-label:nav.menu"><span></span></button>'+
@@ -61,7 +61,7 @@ function apply(){
   var g=q('#guar');if(g)g.hidden=!CFG.guarantee;
   setOrders();
   qa('[data-email]').forEach(function(a){a.href='mailto:'+CFG.email;a.textContent=CFG.email});
-  var sk=document.body.getAttribute('data-seo')||(q('#portfolio')?'seo':'');if(sk&&T[sk+'.title']){document.title=t(sk+'.title');var md=q('meta[name=description]');if(md)md.setAttribute('content',t(sk+'.desc'))}
+  var sk=document.body.getAttribute('data-seo')||(q('#portfolio')?'seo':'');if(sk&&T[sk+'.title']){document.title=t(sk+'.title');var md=q('meta[name=description]');if(md&&T[sk+'.desc'])md.setAttribute('content',t(sk+'.desc'))}
   document.dispatchEvent(new CustomEvent('nx-lang'));
 }
 function setLang(l){lang=l;store('nx-lang',l);apply()}
