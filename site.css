@@ -26,7 +26,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .nav a{color:var(--muted);font-size:.95rem;font-weight:500}.nav a:hover{color:var(--ink);text-decoration:none}
 .hdr-end{display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:#fff}
-.lang button{all:unset;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--muted);padding:5px 8px;border-radius:7px;letter-spacing:.02em}
+.lang button{all:unset;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--muted);padding:5px 8px;border-radius:7px;letter-spacing:.02em;min-width:34px;min-height:34px;box-sizing:border-box;display:inline-grid;place-items:center}
 .lang button:hover{color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--navy);color:#fff}
 .menu-btn{all:unset;display:none;cursor:pointer;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center;box-sizing:border-box}
@@ -143,7 +143,7 @@ label{display:block;font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--
 .step p{margin:0;color:var(--muted);font-size:.98rem}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px}
 .plan{border:1px solid var(--line);border-radius:var(--r-panel);padding:32px;background:#fff;display:flex;flex-direction:column}
 .plan.dark{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 40px 80px -40px rgba(10,23,51,.7)}
 .plan h3{font-size:1.15rem}.plan.dark h3{color:#fff}

@@ -71,3 +71,14 @@ html[dir=rtl] .pk li,html[dir=rtl] .plan li,html[dir=rtl] .ticks li{overflow-wra
 /* Arabic: no letter spacing; texts inside the before/after slider read right to left */
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] h4,html[dir=rtl] b,html[dir=rtl] strong,html[dir=rtl] .wd-h3,html[dir=rtl] .btn{letter-spacing:0}
 html[dir=rtl] .ba-site,html[dir=rtl] .ba-tag,html[dir=rtl] .ba-b{direction:rtl}
+/* pricing: 3 plans, stack below 1000px */
+@media (max-width:1000px){.plans{grid-template-columns:1fr;max-width:560px}}
+/* sticky mobile call-to-action (phones only) */
+.mcta{display:none}
+@media (max-width:760px){
+ .mcta{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:8px;border-radius:16px;background:rgba(10,23,51,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 30px -12px rgba(7,17,38,.6);transform:translateY(140%);transition:transform .22s ease}
+ .mcta.on{transform:none}
+ .mcta .btn{flex:1;min-height:46px;padding:0 10px;font-size:.92rem}
+ .mcta .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+ body.has-mcta #ftr{padding-bottom:90px}
+}

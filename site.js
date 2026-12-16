@@ -48,7 +48,7 @@ function chrome(){
    '<a class="brand" href="'+depth+'index.html">NEXVORA<small>AI Studio</small></a><p data-i18n="ft.tag"></p></div>'+
    '<div><h4 data-i18n="nav.services"></h4><a href="'+depth+'audit.html" data-i18n="svc.audit.name"></a><a href="'+depth+'website.html" data-i18n="svc.web.name"></a><a href="'+depth+'3d.html" data-i18n="nav.3d"></a><a href="'+depth+'assistant.html" data-i18n="svc.bot.name"></a><a href="'+depth+'automation.html" data-i18n="svc.auto.name"></a><a href="'+depth+'booking.html" data-i18n="svc.book.name"></a></div>'+
    '<div><h4 data-i18n="ft.legal"></h4><a href="'+depth+'privacy.html" data-i18n="ft.privacy"></a><a href="'+depth+'terms.html" data-i18n="ft.terms"></a>'+(CFG.guarantee?'<a href="'+depth+'terms.html#refund" data-i18n="ft.refund"></a>':'')+'</div></div>'+
-   '<div class="copy"><span><a data-email href="#"></a></span><span>© '+new Date().getFullYear()+' NEXVORA AI Studio</span><span data-i18n="ft.area"></span>'+(CFG.legal?'<span>'+CFG.legal+'</span>':'')+'</div></div></footer>';
+   '<div class="copy"><span><a data-email href="#"></a></span><span>© '+new Date().getFullYear()+' NEXVORA AI Studio</span><span data-i18n="ft.area"></span>'+(CFG.legal?'<span data-i18n="ft.legalline">'+CFG.legal+'</span>':'')+'</div></div></footer>';
 }
 
 /* apply language */
